@@ -39,3 +39,15 @@ footer{border-top:1px solid rgba(255,255,255,.1);background:rgba(5,10,20,.82);pa
 .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}.foot-links{display:flex;gap:22px;flex-wrap:wrap}
 .doc{max-width:860px;margin:0 auto;padding:64px 28px 88px}.doc h1{font-size:42px}.doc h2{margin-top:38px;color:var(--gold);font-size:24px}.doc p,.doc li{color:#d5dde6;line-height:1.95;font-size:16px}.doc .date{color:var(--muted)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding:52px 0}h1{font-size:42px}.grid,.privacy{grid-template-columns:1fr}.zodiac{grid-template-columns:repeat(4,1fr)}.links{gap:16px;font-size:14px}.hero-art{min-height:460px}}
+
+/* 响应式：大屏 / 笔记本 / 平板 / 手机四档 */
+img{max-width:100%}
+.wrap{width:min(1180px,100% - 56px);padding:0}
+h1{font-size:clamp(38px,5.2vw,64px)}
+.lead{font-size:clamp(16px,1.5vw,19px)}
+.sec-title{font-size:clamp(28px,3.4vw,38px)}
+@media(min-width:1600px){.wrap{width:min(1320px,100% - 96px)}.hero{padding:110px 0 90px}}
+@media(max-width:1180px){.hero{gap:32px}.hero-art{min-height:500px}.zodiac{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}.links{gap:20px}}
+@media(max-width:860px){.wrap{width:calc(100% - 36px)}.nav{height:auto;min-height:64px;padding:10px 0;flex-wrap:wrap}.links{flex-wrap:wrap}.grid,.privacy{grid-template-columns:1fr}.zodiac{grid-template-columns:repeat(4,1fr);gap:10px}.zodiac img{width:68px;height:68px}section{padding:44px 0}.doc{padding:44px 0 64px}.doc h1{font-size:34px}}
+@media(max-width:560px){.zodiac{grid-template-columns:repeat(3,1fr)}.cta .btn{flex:1;justify-content:center}.brand{font-size:20px}.links{font-size:13px;gap:14px}.hero-art{min-height:420px;padding:24px 14px 20px}}
