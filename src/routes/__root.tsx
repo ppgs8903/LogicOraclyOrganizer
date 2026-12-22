@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import '@fontsource/jetbrains-mono/400.css';
 import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import 'lxgw-wenkai-webfont/lxgwwenkai-bold.css';
+import '../tailwind.css';
 import '../design.css';
 
 export const Route = createRootRoute({
