@@ -83,3 +83,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 @keyframes floaty{0%,100%{transform:translate(-50%,-56%) rotate(-1.2deg)}50%{transform:translate(-50%,-64%) rotate(1.2deg)}}
 @keyframes cloudy{from{transform:translateX(-54%)}to{transform:translateX(-46%)}}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.intake-region{padding:24px;margin-bottom:16px}
+.intake-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.form-grid label{font-size:13px;color:var(--muted)}
+.form-grid input,.form-grid select{display:block;width:100%;margin-top:4px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--elevated);color:var(--ink);padding:0 12px;font-size:14px}
+.form-grid label.check{display:flex;gap:8px;align-items:center;padding-top:22px}
+.form-grid label.check input{width:auto;min-height:0}
+@media(max-width:900px){.intake-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}}

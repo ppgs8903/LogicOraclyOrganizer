@@ -77,7 +77,6 @@ function currentZodiacKey() {
 function ConsolePage() {
   const [form, setForm] = useState({ name: '', gender: 'male', mode: 'solar', date: '', time: '12:00', lon: '116.40', solar: true, date2: '' });
   const [chart, setChart] = useState<Chart | null>(null);
-  const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState('尚未排盘：填写生辰后，下方星盘、四柱、五行与大运将按你的命盘呈现。数据只保存在本机浏览器。');
   const set = (k: string, v: string | boolean) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -97,7 +96,7 @@ function ConsolePage() {
       const input = readInput();
       localStorage.setItem('xuanzhi.console.profile', JSON.stringify(form));
       const c = computeChart(input);
-      setChart(c); setOpen(false);
+      setChart(c);
       setMsg(`排盘完成：${c.pillars.map((p) => p.gz).join(' ')}（${input.name}）· 地支关系：${relations(c).join('；') || '无明显合冲害'}`);
     } catch (e) { setMsg(e instanceof Error ? e.message : '排盘失败'); }
   }
@@ -121,7 +120,6 @@ function ConsolePage() {
           <a href="#overview">命盘总览</a><a href="#fortune">大运流年</a><a href="#rules">规则字典</a>
           <a href="/LogicOraclyOrganizer/">返回官网</a>
         </nav>
-        <button className="btn" onClick={() => setOpen(true)}>{chart ? '修改生辰' : '填写生辰'}</button>
         <span className="tag">{chart ? `${chart.input.name} · ${chart.dayMaster.stem}${chart.dayMaster.element}日主` : '未填写生辰'}</span>
       </div></header>
 
@@ -138,48 +136,41 @@ function ConsolePage() {
           </div>}
         </div>
 
-        {open && (
-          <div className="dialog-backdrop" role="presentation" onClick={() => setOpen(false)}>
-            <div className="panel dialog" role="dialog" aria-modal="true" aria-label="生辰排盘" onClick={(e) => e.stopPropagation()}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <div><h2 style={{ fontSize: 22 }}>生辰排盘</h2>
-                <p className="mono" style={{ margin: '4px 0 0' }}>Birth Intake · 与 App 同口径 · 本地计算</p></div>
-                <button className="btn" aria-label="关闭" onClick={() => setOpen(false)}>✕</button>
-              </div>
-              <div className="form" style={{ marginTop: 18 }}>
+        <section className="panel intake-region" aria-label="生辰排盘">
+          <div className="intake-grid">
+            <div>
+              <h2 style={{ fontSize: 22 }}>生辰排盘</h2>
+              <p className="mono" style={{ margin: '4px 0 18px' }}>Birth Intake · 与 App 同口径 · 本地计算</p>
+              <div className="form-grid">
                 <label>姓名<input value={form.name} maxLength={12} placeholder="命主" onChange={(e) => set('name', e.target.value)} /></label>
                 <label>性别<select value={form.gender} onChange={(e) => set('gender', e.target.value)}><option value="male">男</option><option value="female">女</option></select></label>
                 <label>历法<select value={form.mode} onChange={(e) => set('mode', e.target.value)}><option value="solar">公历</option><option value="lunar">农历</option></select></label>
                 <label>出生日期<input type="date" value={form.date} onChange={(e) => set('date', e.target.value)} /></label>
                 <label>时间<input type="time" value={form.time} onChange={(e) => set('time', e.target.value)} /></label>
-                <label>出生地经度<input type="number" step="0.01" value={form.lon} onChange={(e) => set('lon', e.target.value)} style={{ width: 110 }} /></label>
-                <label style={{ display: 'flex', gap: 8, alignItems: 'center', minHeight: 44 }}>
-                  <input type="checkbox" checked={form.solar} onChange={(e) => set('solar', e.target.checked)} style={{ minHeight: 0 }} />真太阳时
-                </label>
+                <label>出生地经度<input type="number" step="0.01" value={form.lon} onChange={(e) => set('lon', e.target.value)} /></label>
                 <label>对方生日（合盘）<input type="date" value={form.date2} onChange={(e) => set('date2', e.target.value)} /></label>
+                <label className="check"><input type="checkbox" checked={form.solar} onChange={(e) => set('solar', e.target.checked)} />真太阳时校准</label>
               </div>
-              <p style={{ color: 'var(--muted)' }} role="status">{msg}</p>
-              <div className="cta">
+              <div className="cta" style={{ marginTop: 18 }}>
                 <button className="btn primary" onClick={go}>排盘</button>
                 <button className="btn" onClick={compat}>双人合盘</button>
-                <button className="btn" onClick={() => setOpen(false)}>取消</button>
               </div>
+              <p style={{ color: 'var(--muted)', margin: '14px 0 0' }} role="status">{msg}</p>
             </div>
-          </div>
-        )}
-
-        {!chart ? (
-          <section className="panel empty-hero">
             <div className="zodiac-stage" aria-hidden="true">
               <img className="stage-mountains" src="/LogicOraclyOrganizer/assets/zodiac/mountains.webp" alt="" />
               <div className="stage-ring" />
               <img className="stage-animal" src={`/LogicOraclyOrganizer/assets/zodiac/${currentZodiacKey()}.webp`} alt="" />
               <img className="stage-cloud" src="/LogicOraclyOrganizer/assets/zodiac/cloud.webp" alt="" />
             </div>
-            <p className="mono">No Chart Yet · 今年生肖</p>
+          </div>
+        </section>
+
+        {!chart ? (
+          <section className="panel empty-hero">
+            <p className="mono">No Chart Yet</p>
             <h2>暂无命盘数据</h2>
-            <p>填写生辰后，这里将呈现地支星盘、本命四柱、五行能量与大运流年。<br />全部本地计算，不收集数据。</p>
-            <button className="btn primary" onClick={() => setOpen(true)}>填写生辰排盘</button>
+            <p>在上方填写生辰并点击「排盘」，这里将呈现地支星盘、本命四柱、五行能量与大运流年。</p>
           </section>
         ) : (
           <>
