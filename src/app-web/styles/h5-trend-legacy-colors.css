@@ -1,0 +1,109 @@
+/**
+ * @file web/src/styles/h5-trend-legacy-colors.css — 运势/趋势板块的定制（配色回退老版 + 流月柱子可点）
+ * @module web/styles
+ * @why 参考稿 code (4) 把趋势卡重写成 h5-trend-* 结构，顺带把配色换成了冷蓝灰
+ *      （#526278 边框、#233447→#111d2a 径向底、#182637 年份按钮、#657d99→#354a62 流月柱）。
+ *      用户要求：**配色沿用老版本（code/ 的深石墨 + 金），字号沿用新版本**。
+ *      所以这里只覆盖颜色类属性（background / border-color / color / fill / stroke），
+ *      一个 font-size、font-weight、间距都不要碰。
+ *      基准样式表 web/src/styles/h5.css 现在以参考稿 code (3) 生成（(3)/(4) 在趋势这块完全一致，
+ *      差别只在四柱反推面板），所以这份覆盖对两者都适用。
+ * @deps web/src/styles/h5.css（必须在它之后加载才能覆盖）
+ * @used-by web/src/app/App.tsx
+ *
+ * 老版本取值（对应参考稿 token，取自渲染后的计算样式）：
+ *   dark-surface-container-lowest  #141b22   年份按钮底
+ *   dark-surface-container-low     #192129   图表底 / 注解块底
+ *   dark-surface-container         #202a32   年份按钮选中底
+ *   dark-surface-container-highest #33404a   流月柱
+ *   dark-outline-variant           #303b43   边框 / 网格线
+ *   dark-on-surface-variant        #a9b2b6   年份按钮文字 / 刻度
+ *   dark-on-surface                #ecece7   正文
+ *   dark-primary                   #d4af6a   金色（选中态 / 流月标签 / 流月选中柱）
+ *   wuxing-wood                    #76c79a   注解小标题（得利象义等）
+ */
+
+/* ---------- 图表区：老版是纯色底 + 1px 细边，新版是径向渐变 + 10px 圆角 ---------- */
+.h5-trend-plot {
+  background: #192129;
+  border-color: #303b43;
+  border-radius: 2px;
+}
+
+/* 网格线：老版 #303b43，新版的 #5c7188 偏亮偏蓝 */
+.h5-trend-gridline {
+  stroke: #303b43;
+}
+
+/* 刻度文字：老版没有这组，取老版坐标轴文字色 */
+.h5-trend-ticks {
+  fill: #a9b2b6;
+}
+
+/* ---------- 年份按钮（对应老版 #trend-axis 的 yr-axis-btn） ---------- */
+.h5-trend-years button {
+  background: #141b22;
+  border-color: #303b43;
+  color: #a9b2b6;
+}
+.h5-trend-years button[aria-pressed='true'] {
+  background: #202a32;
+  border-color: #d4af6a;
+  color: #d4af6a;
+}
+
+/* ---------- 注解块（得利象义 / 需留意）：老版是灰色细边卡片，不带金色左侧条 ---------- */
+.h5-trend-note {
+  background: #192129;
+  border: 1px solid #303b43;
+  color: #ecece7;
+}
+.h5-trend-note > span:first-child {
+  color: #76c79a;
+}
+
+/* 十二流月区上边线（老版 border-t 用 outline-variant） */
+.h5-trend-monthly {
+  border-top-color: #303b43;
+}
+
+/* ---------- 流月柱：老版纯色（#33404a，选中金色 #d4af6a），新版是蓝色渐变 ---------- */
+.h5-trend-month-column {
+  color: #ecece7;
+}
+.h5-trend-month-column i {
+  background: #33404a;
+}
+.h5-trend-month-column.is-selected {
+  color: #ecece7;
+}
+.h5-trend-month-column.is-selected i {
+  background: #d4af6a;
+}
+
+/* 流月选中标签（老版 #ly-selected-tag 金色） */
+#ly-selected-tag {
+  color: #d4af6a;
+}
+
+/* 流年干支（劫财 · 天河水）：新版 #d3dfed 偏冷白，老版是 on-surface-variant 灰 #a9b2b6 */
+#selected-year-gz {
+  color: #a9b2b6;
+}
+
+/* ---------- 流月柱子可点选（交互补强，非配色） ----------
+ * 参考稿新版把柱子做成了纯装饰 span，点上去没反应（老版是 .ly-bar-btn 按钮）。
+ * 点击通道由 web/src/h5/h5-trend-months.ts 转发到下拉，这里只补光标的可点暗示与悬停反馈。
+ */
+#liuyue-bars > * {
+  cursor: pointer;
+  transition: filter 160ms ease;
+}
+/* 悬停微亮，对应老版 `#liuyue-bars .ly-bar-btn:hover > div { filter:brightness(1.25) }` */
+#liuyue-bars > *:hover > i {
+  filter: brightness(1.25);
+}
+#liuyue-bars > *:focus-visible {
+  outline: 2px solid #f3d18e;
+  outline-offset: 2px;
+}

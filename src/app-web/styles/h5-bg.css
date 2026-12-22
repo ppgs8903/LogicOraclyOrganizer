@@ -1,0 +1,53 @@
+/**
+ * @file web/src/styles/h5-bg.css — App 全局背景（星夜山水）
+ * @module web/styles
+ * @why 交付版换成品牌底图：深蓝星夜 + 山脊金线 + 祥云（源图 864×1536，转 webp 约 300KB，构建期内联）。
+ *      参考稿是纯色底 #0b1015，这里改成「底图 + 压暗层」，同时把页面外壳原本的纯色底清掉，
+ *      否则那层不透明背景会把底图整块盖住。
+ * @deps 必须在最后加载（要覆盖 app.css 里 body / 外壳的 background-color）；图片走 Vite 导入，单文件包里是 data URI
+ * @used-by web/src/app/App.tsx
+ */
+
+/* 底色垫在 html 上：负 z-index 的伪元素会画在它上面、内容下面 */
+html {
+  background-color: #0b1015;
+}
+
+body {
+  background-color: transparent !important;
+}
+
+/* 背景层：固定在视口，页面滚动时不动（不用 background-attachment: fixed，iOS 上会抖）。
+   放在 html 上而不是 body 上：参考稿 body::before 是星点层且带 !important，抢不过它；
+   三层的负 z-index 依次是 底图(-3) → 星点(-2) → 压暗(-1) → 页面内容。 */
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: #0b1015 url('../assets/bg/app-night.webp') center top / cover no-repeat;
+  /* 源图本身偏暗，提一点亮度和饱和，让山脊金线、云纹在暗底上读得出来 */
+  filter: brightness(1.28) saturate(1.08);
+}
+
+/* 压暗层：顶部和底部更暗，保证标题、说明文字压在底图上仍有对比度 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 14, 20, 0.42) 0%,
+    rgba(9, 14, 20, 0.12) 26%,
+    rgba(9, 14, 20, 0.18) 62%,
+    rgba(9, 14, 20, 0.60) 100%
+  );
+}
+
+/* 页面外壳（PageShell 的 div.min-h-screen）原本是纯色底，要透出来才看得见底图 */
+body > div.min-h-screen {
+  background-color: transparent !important;
+}

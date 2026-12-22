@@ -1,0 +1,41 @@
+body{margin:0;background:#0a111d;color:#e3e8f1;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 50% 0%,#14243e 0%,#0a111d 60%)}
+.console-shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.console-side{position:sticky;top:0;height:100vh;padding:28px 20px;border-right:1px solid #273449;background:rgba(11,19,33,.96);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.console-brand{font-size:26px;font-weight:800;letter-spacing:.16em}.console-brand small{display:block;font-size:11px;letter-spacing:.3em;color:#e7c486;margin-top:6px}
+.console-hero{width:190px;height:190px;object-fit:contain;align-self:center;animation:console-float 5.2s ease-in-out infinite;filter:drop-shadow(0 20px 28px rgba(0,0,0,.5))}
+@keyframes console-float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+.console-note{color:#a5b2c6;line-height:1.8}
+.console-links{display:flex;flex-direction:column;gap:10px}.console-links a{color:#e8d5a8;text-decoration:none}
+.console-main{min-width:0;padding:28px 34px 80px;display:flex;flex-direction:column;gap:18px}
+.console-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.console-top h1{margin:0;font-size:32px}.console-top p{margin:6px 0 0;color:#a5b2c6}
+.console-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
+.console-form{display:flex;flex-direction:column;gap:16px}
+.console-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.console-switch{display:flex;justify-content:space-between;align-items:center}
+.console-ad{border:1px dashed rgba(212,175,106,.45);border-radius:14px;min-height:84px;display:flex;gap:12px;align-items:center;justify-content:center;color:#a5b2c6}
+.console-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.console-kpis div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;background:rgba(255,255,255,.04)}
+.console-kpis b{display:block;font-size:22px;color:#e7c486}.console-kpis span{color:#a5b2c6;font-size:13px}
+.console-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.console-pillar{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 8px;background:rgba(255,255,255,.04);text-align:center}
+.console-pillar strong{font-size:40px;letter-spacing:.1em}.console-pillar small{color:#a5b2c6;line-height:1.7}
+.console-bars{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.console-bars>div{display:grid;grid-template-columns:30px 1fr 52px;gap:12px;align-items:center;color:#a5b2c6}
+.console-empty{display:flex;flex-direction:column;gap:16px;color:#a5b2c6;line-height:1.8}
+.console-score{font-size:56px;font-weight:800;color:#e7c486}
+.console-zgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.console-zcell{height:auto;flex-direction:column;padding:14px 6px;gap:8px}
+.console-zcell img{width:86px;height:86px;object-fit:contain}
+.console-links-row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:1100px){.console-grid{grid-template-columns:1fr}.console-zgrid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.console-shell{grid-template-columns:1fr}.console-side{position:static;height:auto}.console-main{padding:20px 16px 60px}.console-pillars,.console-kpis{grid-template-columns:repeat(2,1fr)}.console-zgrid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.console-hero{animation:none}}
+
+/* Stitch 设计系统：panel 18px / line #273449 / gold #e7c486 */
+[data-slot="card"]{background:#0e1827!important;border:1px solid #273449!important;border-radius:18px!important;box-shadow:0 12px 40px rgba(0,0,0,.14)}
+[data-slot="card-title"]{color:#f4e6cb}
+.console-top h1{color:#f4e6cb;letter-spacing:.06em}
+.console-brand{color:#f4e6cb}
+.astrolabe{display:block;margin:0 auto;max-width:420px;width:100%}

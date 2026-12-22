@@ -1,0 +1,102 @@
+/**
+ * @file web/src/styles/h5-guardian.css — 「守护」屏顶部摘要卡样式
+ * @module web/styles
+ * @why 摘要卡是新加的（参考稿没有），配色沿用这一屏已有的石墨底 + 金线，字号跟随新版
+ * @deps 在 h5.css 之后加载即可；选择器都带 .h5-guardian 前缀，不会影响参考稿样式
+ * @used-by web/src/app/App.tsx
+ */
+
+.h5-guardian {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-top: 2px;
+  padding: 11px 12px;
+  border: 1px solid rgba(198, 164, 97, 0.42);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 12% 0, rgba(212, 175, 106, 0.16), transparent 62%),
+    linear-gradient(150deg, #18222b, #111920);
+}
+
+/* 神兽图：方形裁切，底部压一条「主守护」标签 */
+.h5-guardian-beast {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(198, 164, 97, 0.34);
+  background: #0e151b;
+}
+
+.h5-guardian-beast img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.h5-guardian-badge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 7px 0 3px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #f4dcaa;
+  background: linear-gradient(transparent, rgba(11, 16, 21, 0.94));
+}
+
+.h5-guardian-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.h5-guardian-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.h5-guardian-head > span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #97a4ae;
+}
+
+.h5-guardian-head > strong {
+  font-size: 17px;
+  font-weight: 600;
+  color: #f3d9a4;
+}
+
+.h5-guardian-line {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfdae4;
+}
+
+.h5-guardian-line > span {
+  flex: none;
+  color: #8d9aa4;
+}
+
+.h5-guardian-line > b {
+  font-weight: 500;
+  color: #e6eef6;
+}
+
+.h5-guardian-line em {
+  font-style: normal;
+  color: #d4af6a;
+}

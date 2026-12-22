@@ -1,0 +1,139 @@
+/**
+ * @file web/src/styles/h5-interactions.css — 仪式感动效与微交互层
+ * @module web/styles
+ * @why 把现代 App 交互手法按玄学产品口径落地：弹簧按压、陀螺仪/指针视差、
+ *      烫金流光、毛玻璃、星尘、水墨式渐进显现、呼吸辉光、磁吸选中。
+ *      全部 transform/opacity 动画，reduced-motion 与后台自动停。
+ * @deps 必须最后加载；视差变量由 App.tsx 写入 --px/--py（-1..1）
+ * @used-by web/src/app/App.tsx
+ */
+
+/* Spring Physics：按压回弹（overshoot 曲线模拟弹簧） */
+button { transition: transform .38s cubic-bezier(.34,1.8,.4,1), background-color .2s ease, border-color .2s ease; }
+button:active { transform: scale(.95); }
+.h5-zodiac-cell:active { transform: scale(.9) rotate(-1.5deg); }
+
+/* Gyroscope / Pointer Parallax：生肖 Hero 三层景深（山远、云中、生肖近） */
+.h5-zodiac-mountains { transform: translateX(calc(-50% + var(--px,0) * -8px)) translateY(calc(var(--py,0) * -4px)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.h5-zodiac-cloud { transform: translate(calc(var(--px,0) * 7px), calc(var(--py,0) * 3px)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.h5-zodiac-hero-img { translate: calc(var(--px,0) * 13px) calc(var(--py,0) * 6px); }
+
+/* Gold Foil Shimmer：选中生肖与 Hero 标题烫金流光 */
+.h5-zodiac-hero-name {
+  background: linear-gradient(100deg,#f3e3b8 20%,#fff6da 42%,#c9a45c 58%,#f3e3b8 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: h5-foil 4.5s ease-in-out infinite;
+}
+@keyframes h5-foil { 0%,100%{background-position:110% 0} 50%{background-position:-10% 0} }
+
+/* Magnetic Snap：选中格磁吸放大 + 金环 */
+.h5-zodiac-cell.is-selected { transform: scale(1.07); }
+.h5-zodiac-cell.is-selected img { transform: translateY(-2px) scale(1.12); transition: transform .38s cubic-bezier(.34,1.8,.4,1); }
+
+/* Glassmorphism：底栏与设置抽屉毛玻璃（顶栏已做） */
+nav.h5-star-nav { backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }
+.nav-link[aria-selected="true"] span { text-shadow: 0 0 14px rgba(232,201,141,.85); }
+
+/* Ink Wash / Progressive Reveal：卡片滚动进入时水墨式去模糊显现 */
+.h5-reveal { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+.h5-reveal.is-in { opacity: 1; transform: none; filter: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), filter .7s ease; }
+
+/* Fog Wipe：切屏时云雾散开式入场 */
+.view-panel:not([hidden]) { animation: h5-fog-in .55s ease-out; }
+@keyframes h5-fog-in { from { opacity: 0; filter: blur(10px); transform: translateY(10px); } to { opacity: 1; filter: none; transform: none; } }
+
+/* Breathing Aura：分数胶囊呼吸辉光 */
+#compat-score-pill { animation: h5-aura 3s ease-in-out infinite; }
+@keyframes h5-aura { 0%,100%{box-shadow:0 0 0 rgba(212,175,106,0)} 50%{box-shadow:0 0 18px rgba(212,175,106,.45)} }
+
+/* 3D Tilt（仅精确指针设备）：四柱卡悬停倾斜 + 烫金反光 */
+@media (hover:hover) and (pointer:fine) {
+  .pillar-btn { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease; transform-style: preserve-3d; }
+  .pillar-btn:hover { transform: perspective(700px) rotateX(4deg) rotateY(-5deg) translateY(-3px); box-shadow: 0 16px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,240,200,.35); }
+}
+
+/* Long-press Charge 视觉：开始排盘按住时蓄力辉光 */
+#btn-generate { position: relative; overflow: hidden; }
+#btn-generate:active { box-shadow: 0 0 0 3px rgba(232,201,141,.55), 0 0 26px rgba(212,175,106,.65); }
+
+/* Paper Grain：生肖卡宣纸噪点，消除塑料感 */
+.h5-zodiac::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+  background-image: radial-gradient(rgba(255,255,255,.16) .6px, transparent .7px), radial-gradient(rgba(0,0,0,.2) .6px, transparent .7px);
+  background-size: 5px 5px, 7px 7px; background-position: 0 0, 2px 3px;
+}
+
+/* Stardust 星尘画布（App.tsx 注入） */
+.h5-stardust { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .h5-zodiac-hero-name, #compat-score-pill, .view-panel:not([hidden]) { animation: none; }
+  .h5-reveal { opacity: 1; transform: none; filter: none; }
+  button, .h5-zodiac-mountains, .h5-zodiac-cloud { transition: none; }
+}
+
+/* Border Beam / Spotlight：生肖卡边框扫光（克制版） */
+.h5-zodiac { isolation: isolate; }
+.h5-zodiac::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--beam,0deg), transparent 0 72%, rgba(255,240,200,.9) 82%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: h5-beam 7s linear infinite;
+}
+@property --beam { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes h5-beam { to { --beam: 360deg; } }
+/* Clip-path Reveal：卡片显现改卷轴式裁切展开 */
+.h5-reveal { clip-path: inset(0 0 12% 0 round 14px); }
+.h5-reveal.is-in { clip-path: inset(0 0 0 0 round 14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), filter .7s ease, clip-path .8s cubic-bezier(.2,.8,.2,1); }
+/* Variable Font：标题字重/字距呼吸（悬停与选中） */
+.font-headline { transition: letter-spacing .45s ease; }
+@media (hover:hover) { .font-headline:hover { letter-spacing: .06em; } }
+.h5-default-hint { color: #e8c98d; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .h5-zodiac::before { animation: none; } .h5-reveal { clip-path: none; } }
+
+/* ===== PC 响应式（≥1024px）：不再是手机窄栏，宽屏双栏工作台 ===== */
+@media (min-width: 1024px) {
+  body > div.min-h-screen { max-width: none !important; width: min(1240px, calc(100% - 56px)); margin: 0 auto; }
+  body > div.min-h-screen > header { padding: 16px 28px !important; border-radius: 0 0 18px 18px; }
+  body > div.min-h-screen > main { padding: 28px 8px 130px !important; }
+  .h5-demo-notice { margin: 16px 8px 0; font-size: 13px; }
+  body nav.h5-star-nav[aria-label="H5 底部导航"] {
+    left: 50% !important; right: auto !important; transform: translateX(-50%);
+    width: min(820px, calc(100% - 64px)) !important; max-width: 820px !important;
+    bottom: 22px !important; border-radius: 20px !important;
+  }
+  nav.h5-star-nav .nav-link { min-height: 58px !important; font-size: 15px !important; }
+  /* 排盘屏：左生肖+广告，右表单（Split View 盘面联动） */
+  #sec-intake:not([hidden]) {
+    display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+    gap: 22px; align-items: start;
+  }
+  #sec-intake .h5-intake-heading, #sec-intake .intro-visual { grid-column: 1 / -1; }
+  #sec-intake .intro-visual { height: 190px !important; }
+  #sec-intake .h5-zodiac { grid-column: 1; }
+  #sec-intake .h5-ad-slot { grid-column: 1; }
+  #sec-intake [data-component-id="card-intake-form"] { grid-column: 2; grid-row: 3 / span 2; }
+  .h5-zodiac-grid { grid-template-columns: repeat(6, 1fr); }
+  .h5-zodiac-hero-img { width: 190px; height: 190px; }
+  .h5-zodiac-empty-mark { height: 190px; }
+  /* 其余四屏：内容限宽居中，卡片网格放宽 */
+  #sec-chart:not([hidden]), #sec-reading:not([hidden]), #sec-compat:not([hidden]), #sec-trend:not([hidden]) {
+    max-width: 980px; margin: 0 auto; width: 100%;
+  }
+  .h5-settings-sheet { border-radius: 24px; margin-bottom: 28px; }
+  .h5-settings-overlay { align-items: center; }
+}
+@media (min-width: 1600px) {
+  body > div.min-h-screen { width: min(1400px, calc(100% - 96px)); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  body > div.min-h-screen { max-width: 760px !important; }
+  .h5-zodiac-grid { grid-template-columns: repeat(6, 1fr); }
+}
+/* PC 控制台：隐藏 App 底部导航，改顶部 Tab */
+body .pc-console nav.h5-star-nav[aria-label="H5 底部导航"]{display:none!important}
+/* PC：去掉难看的光照/光晕效果 */
+.pc-console *{box-shadow:none!important;text-shadow:none!important}
+.pc-console .h5-stardust,.pc-console canvas{display:none!important}

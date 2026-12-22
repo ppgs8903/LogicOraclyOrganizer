@@ -1,0 +1,47 @@
+/**
+ * @file web/src/styles/h5-mansion-energy.css — 星宿能量场的盘上光环（SVG 动效）
+ * @module web/styles
+ * @why 点选星宿后，在罗盘对应位置浮出同心光环：半径由能量值算好，透明度/呼吸由 --field 驱动。
+ *      解读文字本身改用仓库既有卡片样式（四柱详情面板那套），这里只剩 SVG 动效。
+ * @deps 在 h5.css 之后加载
+ * @used-by web/src/app/App.tsx
+ */
+
+.h5-taiji-field {
+  transform-box: fill-box;
+  transform-origin: center;
+  fill: color-mix(in srgb, var(--halo-ink, #f2d49a) 14%, transparent);
+  stroke: var(--halo-ink, #f2d49a);
+  stroke-width: 0.8;
+  stroke-opacity: 0.75;
+  animation: h5-field-pulse 3.2s ease-in-out infinite;
+}
+
+.h5-taiji-field.is-outer {
+  stroke-dasharray: 2 4;
+  animation-duration: 4.6s;
+  animation-delay: -1.4s;
+}
+
+@keyframes h5-field-pulse {
+  0%, 100% {
+    opacity: calc(0.10 + var(--field, 60) / 100 * 0.22);
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: calc(0.22 + var(--field, 60) / 100 * 0.34);
+    transform: scale(1.06);
+  }
+}
+/* ── 亮度分级：值决定「亮不亮」，不是所有点都一样 ─────────────────────
+   二十八宿点（mj 越高越亮，能量低的不发光）；五行球（is-max→is-low 逐档压暗缩小）。
+   这两组数值都在 JS 里按占比 / 能量算好，这里只管观感。 */
+#sec-chart .mansion-dot.is-hot { opacity: 1; filter: drop-shadow(0 0 4px #ffe3a6); }
+#sec-chart .mansion-dot.is-warm { opacity: 0.8; filter: drop-shadow(0 0 2px #d9b678); }
+#sec-chart .mansion-dot.is-cool { opacity: 0.5; filter: none; }
+#sec-chart .mansion-dot.is-cold { opacity: 0.28; filter: none; }
+#sec-chart .mansion-dot.is-active,
+#sec-chart .mansion-dot[aria-pressed="true"] { opacity: 1 !important; filter: drop-shadow(0 0 5px #ffe9b8); }
+
+.element-nodes .is-graded { transition: opacity 0.3s ease, r 0.3s ease; }
+.element-nodes circle.is-max { filter: url(#sky-glow); }

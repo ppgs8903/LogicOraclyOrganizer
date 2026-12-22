@@ -135,3 +135,10 @@ table tr{transition:background .15s}table tbody tr:hover{background:rgba(231,196
 h2{position:relative}
 .section h2::after{content:"";display:block;width:54px;height:2px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent);animation:ink 1.1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ink{from{width:0;opacity:0}to{width:54px;opacity:1}}
+.pc-console .h5-star-nav{display:none!important}
+.pc-tabs{position:sticky;top:0;z-index:30;display:flex;gap:8px;justify-content:center;padding:14px 16px;background:rgba(10,17,29,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.pc-tabs button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font:inherit}
+.pc-tabs button[aria-selected="true"]{background:linear-gradient(135deg,#f1dbaf,#e7c486);color:#18130a;border-color:transparent;font-weight:600}
+body .pc-console nav.h5-star-nav[aria-label="H5 底部导航"]{display:none!important}
+.pc-console .max-w-md{max-width:1080px!important;width:100%}
+.pc-tabs{padding:16px}

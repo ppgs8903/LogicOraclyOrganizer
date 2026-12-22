@@ -1,0 +1,323 @@
+/**
+ * @file web/src/styles/app.css — 全局样式 + 设计 token
+ * @module web/styles
+ * @why Tailwind v4 的 design token 全在这里（@theme），组件里用工具类引用；
+ *      取值逐条对齐参考稿 klbb/code/index.html 第 10–140 行的 tailwind config，
+ *      改 token 就相当于改参考稿的主题，不要随便改数值。
+ * @deps tailwindcss v4（@tailwindcss/vite）
+ * @used-by web/src/app/App.tsx（import 顺序：先 tailwind，再 h5.css 覆盖）
+ */
+/*
+ * 字体：app-fonts.css 定义 --app-font-* 三个变量 + 自托管 @font-face，
+ * 变量名/取值与参考稿 src/app-fonts.css 逐字一致（LXGW WenKai TC / Noto Sans SC / JetBrains Mono）。
+ * 参考稿没请求的字体千万不要自托管，字宽一变整页排版就偏。
+ * CSS 规定 @import 必须先于其它规则，所以放在最前面。
+ */
+@import './app-fonts.css';
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/*---break---
+ */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* ---------- 五行色（命盘里到处在用） ---------- */
+  --color-wuxing-wood: #76c79a;
+  --color-wuxing-fire: #ed8672;
+  --color-wuxing-earth: #dcb468;
+  --color-wuxing-metal: #d5cfc7;
+  --color-wuxing-water: #7ab6de;
+
+  /* ---------- 参考稿只有暗色在用，light-* 一起搬过来保持一一对应 ---------- */
+  --color-light-primary: #882d17;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #a8442c;
+  --color-light-on-primary-container: #ffd9d0;
+  --color-light-secondary: #556064;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #d6e2e6;
+  --color-light-on-secondary-container: #3e484c;
+  --color-light-tertiary: #00545f;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #006e7c;
+  --color-light-on-tertiary-container: #9dedfd;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #f6f5f2;
+  --color-light-on-background: #231917;
+  --color-light-surface: #fff8f6;
+  --color-light-surface-dim: #ead6d1;
+  --color-light-surface-bright: #fff8f6;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #fff0ed;
+  --color-light-surface-container: #fee9e5;
+  --color-light-surface-container-high: #f8e4df;
+  --color-light-surface-container-highest: #f2deda;
+  --color-light-on-surface: #231917;
+  --color-light-surface-variant: #fadcd5;
+  --color-light-on-surface-variant: #56423d;
+  --color-light-outline: #8a726c;
+  --color-light-outline-variant: #ddc0ba;
+  --color-light-inverse-surface: #3a2e2b;
+  --color-light-inverse-on-surface: #ffede9;
+  --color-light-inverse-primary: #ffb4a3;
+
+  --color-dark-primary: #d4af6a;
+  --color-dark-on-primary: #18130a;
+  --color-dark-primary-container: #b8914b;
+  --color-dark-on-primary-container: #161108;
+  --color-dark-secondary: #c2bccb;
+  --color-dark-on-secondary: #1d1b22;
+  --color-dark-secondary-container: #2c2834;
+  --color-dark-on-secondary-container: #e2dceb;
+  --color-dark-tertiary: #89c4d7;
+  --color-dark-on-tertiary: #0b242b;
+  --color-dark-tertiary-container: #1d3b44;
+  --color-dark-on-tertiary-container: #cbebf5;
+  --color-dark-error: #f28b82;
+  --color-dark-on-error: #2d0b09;
+  --color-dark-error-container: #5c1b16;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-background: #0b1015;
+  --color-dark-on-background: #ecece7;
+  --color-dark-surface: #0b1015;
+  --color-dark-surface-dim: #0c0b0f;
+  --color-dark-surface-bright: #2a2732;
+  --color-dark-surface-container-lowest: #141b22;
+  --color-dark-surface-container-low: #192129;
+  --color-dark-surface-container: #202a32;
+  --color-dark-surface-container-high: #29343d;
+  --color-dark-surface-container-highest: #33404a;
+  --color-dark-on-surface: #ecece7;
+  --color-dark-surface-variant: #2c2834;
+  --color-dark-on-surface-variant: #a9b2b6;
+  --color-dark-outline: #7d7787;
+  --color-dark-outline-variant: #303b43;
+  --color-dark-inverse-surface: #ecece7;
+  --color-dark-inverse-on-surface: #141b22;
+  --color-dark-inverse-primary: #8a6b32;
+
+  /* ---------- 圆角 ---------- */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* ---------- 间距（gutter / page-margin / section） ---------- */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 24px;
+
+  /* ---------- 字体族 ---------- */
+  --font-display: 'ZCOOL XiaoWei', 'Songti SC', serif;
+  --font-headline: 'ZCOOL XiaoWei', 'Songti SC', serif;
+  --font-title: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --font-label: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---------- 字号（含行高 / 字距 / 字重） ---------- */
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: 0.02em;
+  --text-display-lg--font-weight: 400;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: 0.02em;
+  --text-display-lg-mobile--font-weight: 400;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: 0.01em;
+  --text-headline-lg--font-weight: 400;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0.01em;
+  --text-headline-md--font-weight: 400;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.02em;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.02em;
+  --text-label-sm--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 400;
+
+  /* ---------- 过渡曲线（参考稿的 state-change token） ---------- */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* ============================================================
+ * 下面几条是参考稿主题里有、但 Tailwind v4 没有对应 namespace 的工具类，
+ * 手动补齐，保证 class 名和参考稿一字不差（值取自参考稿 config）。
+ * 放在 @layer 外，优先级天然高于 Tailwind 的 utilities。
+ * ============================================================ */
+.rounded {
+  border-radius: 6px;
+}
+.duration-state-change {
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+  transition-delay: 0ms;
+}
+.duration-surface-enter {
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.duration-surface-exit {
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* ============================================================
+ * 基础层：参考稿 <body class="bg-dark-background text-dark-on-background font-body antialiased">
+ * 的效果搬到这里，避免每个页面重复写。
+ * ============================================================ */
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  /*
+   * React 挂载点本身不占版面：页面内容是通过 portal 直接挂到 document.body 上的
+   * （参考稿样式依赖 body > div.min-h-screen 这类直接子元素选择器）。
+   * 早先这里跟着 html/body 一起写 height:100%，结果 #root 变成一整屏高的空 div，
+   * 把真正的页面顶到第二屏 —— 表现为「首屏空白、只剩底部导航条、整体偏移」。
+   */
+  #root {
+    display: contents;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-dark-background);
+    color: var(--color-dark-on-background);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    @apply bg-background text-foreground;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/*---break---
+ */
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-body);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+/*---break---
+ */
+/*
+ * shadcn 语义 token：本应用只有暗色主题，取值直接对齐项目自己的 dark-* 调色板，
+ * 这样 shadcn / Aceternity 组件进来就是原生的样子，不用逐个覆盖颜色。
+ * 改色请改上面的 @theme（--color-dark-*），这里只做映射。
+ */
+:root,
+.dark {
+  --background: #0b1015;
+  --foreground: #ecece7;
+  --card: #121b24;
+  --card-foreground: #ecece7;
+  --popover: #141b22;
+  --popover-foreground: #ecece7;
+  --primary: #d4af6a;
+  --primary-foreground: #16120a;
+  --secondary: #202a32;
+  --secondary-foreground: #ecece7;
+  --muted: #192129;
+  --muted-foreground: #a9b2b6;
+  --accent: #192129;
+  --accent-foreground: #d4af6a;
+  --destructive: #c04a3d;
+  --border: #303b43;
+  --input: #303b43;
+  --ring: #b49a6a;
+  --chart-1: #76c79a;
+  --chart-2: #ed8672;
+  --chart-3: #dcb468;
+  --chart-4: #d5cfc7;
+  --chart-5: #7ab6de;
+  --radius: 0.5rem;
+  --sidebar: #141b22;
+  --sidebar-foreground: #ecece7;
+  --sidebar-primary: #d4af6a;
+  --sidebar-primary-foreground: #16120a;
+  --sidebar-accent: #202a32;
+  --sidebar-accent-foreground: #ecece7;
+  --sidebar-border: #303b43;
+  --sidebar-ring: #b49a6a;
+}

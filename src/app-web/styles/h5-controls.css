@@ -1,0 +1,153 @@
+/**
+ * @file web/src/styles/h5-controls.css — 排盘表单里「日期 / 时刻」弹出面板与下拉的样式
+ * @module web/styles
+ * @why 这个项目的样式体系是「预编译的 h5-utilities.css（Tailwind v3 快照）+ h5.css 手工层」，
+ *      构建时不会实时扫描源码生成新工具类 —— 所以新组件里写 Tailwind 类名是没样式的，
+ *      必须在这里用真正的 CSS 写。
+ *      触发器本身不加样式：它直接用原来 input 的那串类名（IntakeSection 传入），
+ *      保证和表单里其它控件一模一样；这里只管「点开之后的面板」。
+ *      面板由 Popover 渲染到 body 下（不在 #sec-intake 里），所以选择器不能带 #sec-intake。
+ * @deps @/components/ui/{select,popover} 输出的 data-slot 标记
+ * @used-by web/src/app/App.tsx（最后引入，优先级最高）
+ * @used-by web/src/components/intake/{app-select,date-picker,time-picker}.tsx
+ */
+
+/* ---------- 弹出面板：比卡片更深一档，呼应浮层卡片的暗色 ---------- */
+.h5-field-panel {
+  z-index: 60;
+  width: auto;
+  min-width: 216px;
+  padding: 10px;
+  border: 1px solid #64717b80;
+  border-radius: 6px;
+  background: #121b24;
+  box-shadow: 0 12px 30px #000000a6;
+}
+
+/* 面板里的行：年/月/日 一行三格，时/分 一行两格 */
+.h5-field-panel-row {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 6px;
+  align-items: start;
+}
+.h5-field-panel-row.is-time {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- 面板里的下拉触发器 ---------- */
+.h5-field-panel [data-slot='select-trigger'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid #64717b80;
+  border-radius: 5px;
+  background: #1c2a37;
+  color: #f0f0eb;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+.h5-field-panel [data-slot='select-trigger']:hover {
+  border-color: #8d8a72;
+}
+.h5-field-panel [data-slot='select-trigger']:focus-visible,
+.h5-field-panel [data-slot='select-trigger'][data-state='open'] {
+  outline: none;
+  border-color: #d4af6a;
+  box-shadow: 0 0 0 1px #d4af6a;
+}
+.h5-field-panel [data-slot='select-trigger'] [data-slot='select-value'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.h5-field-panel [data-slot='select-trigger'] svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #d4af6a;
+  opacity: 0.8;
+}
+
+/* ---------- 下层选项列表（Radix 会再套一层内容浮层） ---------- */
+[data-slot='select-content'] {
+  z-index: 70;
+  max-height: min(320px, 56vh);
+  overflow: hidden;
+  padding: 4px;
+  border: 1px solid #64717b80;
+  border-radius: 5px;
+  background: #121b24;
+  color: #f0f0eb;
+  box-shadow: 0 10px 28px #000000a6;
+}
+[data-slot='select-content'] [data-slot='select-item'] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: #dfe4e6;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+}
+[data-slot='select-content'] [data-slot='select-item'][data-highlighted] {
+  background: #1c2a37;
+  color: #f0f0eb;
+  outline: none;
+}
+[data-slot='select-content'] [data-slot='select-item'][data-state='checked'] {
+  color: #d4af6a;
+}
+[data-slot='select-scroll-up-button'],
+[data-slot='select-scroll-down-button'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  color: #a9b2b6;
+}
+
+/* ---------- 表单里的触发器：和 #sec-intake 的原生 input 完全同一套取值 ---------- */
+/* （h5.css 里 input/select 那几条带 !important，这里必须同样强度才能对齐） */
+#sec-intake .h5-field-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px !important;
+  padding: 8px !important;
+  border: 1px solid #64717b80 !important;
+  border-radius: 5px !important;
+  background: #1c2a37 !important;
+  color: #f0f0eb !important;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+#sec-intake .h5-field-trigger:hover {
+  border-color: #8d8a72 !important;
+}
+#sec-intake .h5-field-trigger:focus-visible {
+  outline: none;
+  border-color: #d4af6a !important;
+  box-shadow: 0 0 0 1px #d4af6a;
+}

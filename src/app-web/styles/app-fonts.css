@@ -1,0 +1,20 @@
+/**
+ * @file web/src/styles/app-fonts.css — 字体族变量（对齐参考稿 src/app-fonts.css）
+ * @module web/styles
+ * @why 参考稿把「界面字体 / 正文书法体 / 展示字体」抽成三个 CSS 变量，h5.css、h5-compat.css、
+ *      h5-mansions.css 全部用 var(--app-font-*) 取值。变量名和取值必须和参考稿逐字一致，
+ *      否则字体回退链不同，字宽一改整页排版就偏。
+ *
+ *      参考稿是 `@import url('https://fonts.googleapis.com/...')` 联网拉字体；
+ *      本项目要离线跑在 WebView 里，所以改成自托管子集化字体（见 fonts.css），
+ *      族名保持一致：LXGW WenKai TC（400/700）、Noto Sans SC（400-900 可变）、JetBrains Mono。
+ * @deps ./fonts.css（自托管 @font-face）
+ * @used-by web/src/styles/app.css（最先导入）、web/src/styles/h5.css
+ */
+@import './fonts.css';
+
+:root {
+  --app-font-interface: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --app-font-copy: "LXGW WenKai TC", var(--app-font-interface);
+  --app-font-display: "LXGW WenKai TC", "Songti SC", SimSun, serif;
+}

@@ -1,0 +1,423 @@
+/**
+ * @file web/src/styles/h5-fixes.css — 交付版的稳定性修补（与参考稿的有意差异）
+ * @module web/styles
+ * @why 参考稿是原型稿：底部导航在切换标签的瞬间会长高 2px（选中项图标「点火」缩放 + 标签加粗后的行盒变化
+ *      把 flex 行撑开），视觉上就是底部 bar 抖一下。这里把导航条和每个 nav-link 的高度钉死，
+ *      让动效只在定长盒子里跑，不再回写布局。
+ * @deps 必须在 h5.css 之后加载（要覆盖 nav.h5-star-nav .nav-link 的 min-height:68px）
+ * @used-by web/src/app/App.tsx（导入顺序最后一位）
+ */
+
+/* 底部导航整条高度钉死：切换五个面板时保持 70px 不变 */
+body nav.h5-star-nav[aria-label="H5 底部导航"] {
+  height: 70px;
+}
+
+/* 每个标签页固定 68px：选中动效（图标缩放、标签加粗）不再撑高行盒 */
+nav.h5-star-nav .nav-link {
+  height: 68px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 标签行盒固定为未选中时的 17.5px：加粗不再带来 2px 的行高变化 */
+nav.h5-star-nav .nav-link > span:last-child {
+  height: 17.5px;
+  line-height: 17.5px;
+}
+
+/* 参考稿在「五行喜用」视图里把整页标题藏掉了（只有这一个 tab 会，
+   规则是 `#sec-chart:has(> .h5-energy:not([hidden])) > div:first-child{display:none!important}`），
+   切过去「林致远 · 命盘 / 命盘详解」就凭空消失，跟四柱/星盘/大运流年三个视图不一致。
+   这个视图卡片自带的小标题只是 H3「五行能量 · 喜用神」，够不上页面标题，所以强制保留
+   —— 原规则带 !important，这里也必须带才压得住。 */
+#sec-chart:has(> .h5-energy:not([hidden])) > div:first-child {
+  display: flex !important;
+}
+
+/* 星宿 / 神兽详情框：参考稿这里是「双描金边框 + 四角 ◈ 花 + 金色竖分隔线 + 山脊底纹 + 巨型衬线标题」，
+   跟站内其他卡片（五行生克、大运流年、四柱详情）完全不是一套。这里统一成同样的卡片底板：
+   1px 描边变体色、4px 圆角、面板底色，标题/正文改用站内字号 token。
+   内容（神兽图 + 标题 + 说明）保留不动，只换外壳。 */
+#cosmic-chart .h5-mansion-detail {
+  grid-template-columns: 74px minmax(0, 1fr) !important;
+  gap: 12px;
+  align-items: center;
+  min-height: 0 !important;
+  margin: 10px 0 0 !important;
+  padding: 12px !important;
+  /* 取色同站内卡片：bg-dark-surface-container-lowest / border-dark-outline-variant / on-surface。
+     Tailwind v4 的 @theme token 没有以 custom property 暴露到运行时，所以这里写死同值色号。 */
+  border: 1px solid #303b43 !important;
+  border-radius: 4px !important;
+  background: #141b22 !important;
+}
+
+/* 去掉边框图片（双描金框）与四角 ◈ 花 */
+#cosmic-chart .h5-mansion-detail::before,
+#cosmic-chart .h5-mansion-detail > div::before {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+}
+
+/* 右侧文字列：去掉金色竖分隔线与山脊底纹 */
+#cosmic-chart .h5-mansion-detail > div {
+  min-height: 0 !important;
+  padding-inline: 0 !important;
+  background: none !important;
+}
+
+/* 字样对齐站内卡片（数值取自「守护神兽 · 四象分野」卡）：
+   标题 = title-md（16/600 楷体 #ecece7），首行元信息 = label-sm（12/500 #a9b2b6），正文 = body-md（14/400 #ecece7） */
+#cosmic-chart .h5-mansion-detail strong {
+  color: #ecece7 !important;
+  font-family: "LXGW WenKai TC", "Songti SC", serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+#cosmic-chart .h5-mansion-detail p {
+  margin: 4px 0 0 !important;
+  color: #ecece7 !important;
+  font: 400 14px/1.5 "LXGW WenKai TC", "Songti SC", serif !important;
+}
+
+#cosmic-chart .h5-mansion-detail p:first-of-type {
+  color: #a9b2b6 !important;
+  font: 500 12px/1.5 "Noto Sans SC", system-ui, sans-serif !important;
+}
+
+/* 命盘详解「守护」大卡的底板和描金内框，直接对齐四柱屏（#chart-screen-natal）那张主卡：
+   外框 1px #b49a6a、圆角 13px、蓝色顶部微光 + 石板渐变底；
+   内框是 inset 4px 的 1px 金线（#b1975d9c）加四角缺口弧，跟排盘页、专业解读页完全同一套。
+   参考稿在守护这块用的是趋势页的变体——只有四角 26px 的短线，看着像断掉的金线。 */
+#sec-chart #cosmic-chart,
+#sec-chart > div > div.rounded.bg-dark-surface-container-lowest {
+  background-image: radial-gradient(ellipse at 92% 2%, #25364a, rgba(0, 0, 0, 0) 65%),
+    linear-gradient(145deg, #1a2a3a, #121e2d) !important;
+  /* 参考稿那套底色带 background-size: 57px 53px / 71px 67px + repeat（给星点用的），
+     换成整幅渐变后不加这两行，渐变会被按 57×53 一块块平铺，看着像一堆小图没加载完 */
+  background-size: auto, auto !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-color: #121b24 !important;
+  border: 1px solid #b49a6a !important;
+  border-radius: 13px !important;
+  /* 参考稿这张卡 padding:0，子块直接贴到边上，inset 4px 的内框就被子块压住了，
+     金线只剩四角露出来一点，看着「位置不对」。跟四柱屏（#chart-screen-natal）用同一份内边距。 */
+  padding: clamp(12px, 4vw, 19px) !important;
+}
+
+#sec-chart #cosmic-chart::before {
+  content: "" !important;
+  position: absolute;
+  z-index: 1;
+  inset: 4px !important;
+  pointer-events: none;
+  border: 1px solid #b1975d9c !important;
+  border-radius: 8px !important;
+  background:
+    radial-gradient(circle at left top, transparent 9px, #d4b68077 9.5px 10px, transparent 10.5px) left top/14px 14px no-repeat,
+    radial-gradient(circle at right top, transparent 9px, #d4b68077 9.5px 10px, transparent 10.5px) right top/14px 14px no-repeat,
+    radial-gradient(circle at left bottom, transparent 9px, #d4b68077 9.5px 10px, transparent 10.5px) left bottom/14px 14px no-repeat,
+    radial-gradient(circle at right bottom, transparent 9px, #d4b68077 9.5px 10px, transparent 10.5px) right bottom/14px 14px no-repeat !important;
+}
+
+/* 内层「星轨流转」卡：去金色描边与金色外发光，换成内层小卡的平底 */
+#sec-chart .h5-celestial {
+  background: #192129 !important;
+  border: 1px solid #303b43 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* 星轨卡里的提示行原本挂在深蓝底上，底色一换要调成内层次要色 */
+#sec-chart .h5-celestial > p {
+  color: #a9b2b6 !important;
+}
+
+/* 换成底图之后出现的新问题：站内卡片的底都是「半透明渐变 + 透明底色」（参考稿原本背后是纯色 #0b1015，
+   透不出来也没人发现）。现在背后是山脊星空图，卡片里就透出山和云，页底和卡片连成一片、分不出边界。
+   这里给每页的主卡垫一层不透明实底，渐变只保留顶部那点光。 */
+#sec-intake article.rounded,
+#cosmic-chart,
+.h5-read-hero,
+.h5-read-pattern,
+.h5-read-favor,
+.h5-read-topics,
+.h5-read-fortune,
+.h5-pair-card,
+.h5-pair-score,
+.relationship-options,
+.compat-trend,
+.h5-pair-view-tabs,
+#sec-trend div.rounded.bg-dark-surface-container-lowest {
+  background-color: #121b24 !important;
+}
+
+/* 内层子卡（守护摘要 / 星轨流转 / 星宿详情）仍用中性灰边 #303b43。 */
+
+/* 「双人合盘」人名与编辑按钮同一行（名字被包进行内盒，竖排人物卡里也不会掉到下一行） */
+#sec-compat .h5-pair-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+/* 顶部摘要卡里的神兽图：.h5-mansion-art 默认 width:100%（在详情框里占 41% 那一栏），
+   挪到本卡后按缩略图尺寸收住，不再撑满整行。 */
+#h5-guardian .h5-mansion-art {
+  flex: none;
+  width: 104px;
+  aspect-ratio: 1.38;
+}
+
+/* 「守护」屏卡内统一 16px 间距（参考稿是 gap 12px 再各块自带零碎 margin，
+   四块子卡的内缩量不一样，看着参差）；报告入口提到摘要卡下方后不再需要额外的上边距。 */
+#sec-chart #cosmic-chart {
+  gap: 16px !important;
+}
+
+#sec-chart #cosmic-chart > .h5-report-link {
+  margin-top: 0 !important;
+}
+
+/* 卡片底大多是「半透明渐变 + 透明底色」，参考稿原本背后是纯色底所以看不出来。
+   换成山脊星空底图后，山和云直接从卡片里透出来，页底和卡片连成一片。
+   这里在页面主列上加一层深色底（底图仍从这层上面透出来，只是被压住），
+   卡片和页底重新有边界。 */
+body > div.min-h-screen {
+  background-color: rgba(10, 16, 22, 0.66) !important;
+}
+
+
+/* 神兽图 / 星宿圆标按格宽缩到 74px，不再按 41% 撑满 */
+#cosmic-chart .h5-mansion-detail .h5-mansion-art {
+  height: 74px !important;
+  width: 74px !important;
+  object-fit: contain;
+}
+
+#cosmic-chart .h5-mansion-detail .h5-mansion-portrait {
+  width: 74px !important;
+  height: 74px !important;
+}
+
+#cosmic-chart .h5-mansion-detail .h5-mansion-seal {
+  width: 74px !important;
+  font-size: 26px !important;
+}
+/* 解读卡片的中文断行尽量按词组走（auto-phrase 只在支持的浏览器生效，其余退回默认断行，不会出错） */
+#h5-taiji-reading p,
+#h5-energy-analysis p,
+#h5-energy-analysis .font-body,
+#pd-impact p { word-break: auto-phrase; }
+
+
+/* ── 大运盘：列数跟着真实大运步数走（原来写死 6 列，8 步会换行、曲线也对不上）── */
+#sec-chart #dayun-strip {
+  grid-template-columns: repeat(var(--dy-count, 6), minmax(0, 1fr)) !important;
+  min-height: 184px !important;
+}
+#sec-chart #dayun-strip.is-many {
+  gap: 2px !important;
+}
+#sec-chart #dayun-strip.is-many .dy-btn span:first-child { font-size: 11px !important; letter-spacing: 0 !important; }
+#sec-chart #dayun-strip.is-many .dy-btn span:nth-child(2) { font-size: 14px !important; }
+#sec-chart #dayun-strip.is-many .dy-btn span:nth-child(3) { font-size: 10px !important; }
+
+/* 合盘「编辑对方资料」按钮：和改人名的 ✎ 一个样式 */
+.h5-pair-switch .h5-pair-edit {
+  padding: 4px 8px;
+  border-radius: 2px;
+  border: 1px solid #303b43;
+  background: #192129;
+  color: #d4af6a;
+  font-size: 12px;
+  line-height: 1;
+}
+.h5-pair-switch .h5-pair-edit[aria-expanded="true"] { border-color: #d4af6a; }
+
+/* 四象全览左栏：北斗七星线框星图（替换原来的 ✦ 印章图标） */
+#cosmic-chart .h5-mansion-detail .h5-mansion-seal.h5-big-dipper {
+  display: grid;
+  place-items: center;
+  width: 74px !important;
+  height: 74px !important;
+  padding: 4px;
+}
+#cosmic-chart .h5-mansion-detail .h5-big-dipper-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 四象全览：每一象一行（七星组合图与文字左右交替），按象主色区分 */
+#cosmic-chart .h5-mansion-detail.is-overview {
+  display: block !important;
+  padding: 14px !important;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-overview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #44526580;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-overview-head strong {
+  color: #ecece7 !important;
+  font: 600 16px/1.35 "LXGW WenKai TC", "Songti SC", serif;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-overview-head span {
+  color: #8f9aa6;
+  font: 500 12px/1.4 "Noto Sans SC", system-ui, sans-serif;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row-art {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #0f1c29;
+  border: 1px solid #3b4b5e;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-stars {
+  width: 44px;
+  height: 42px;
+  display: block;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row-title b {
+  color: var(--beast-accent);
+  font: 600 15px/1.3 "LXGW WenKai TC", "Songti SC", serif;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row-title em {
+  color: var(--beast-accent);
+  font: 600 14px/1.3 "JetBrains Mono", ui-monospace, monospace;
+  font-style: normal;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row-title i {
+  color: #b9c4cf;
+  background: #22303f;
+  border-radius: 20px;
+  padding: 0 7px;
+  font: 500 11px/1.7 "Noto Sans SC", system-ui, sans-serif;
+  font-style: normal;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row-basis {
+  margin: 0 !important;
+  color: #8f9aa6 !important;
+  font: 500 11.5px/1.5 "Noto Sans SC", system-ui, sans-serif !important;
+}
+#cosmic-chart .h5-mansion-detail .h5-beast-row-effect {
+  margin: 0 !important;
+  color: #e6ebf1 !important;
+  font: 400 13px/1.55 "LXGW WenKai TC", "Songti SC", serif !important;
+}
+
+/* 四柱反推面板：卡片式四格，覆盖参考稿的圆形徽章样式 */
+#panel-reverse-pillars { background: transparent !important; border: 0 !important; padding: 2px !important; gap: 10px !important; }
+#panel-reverse-pillars > div > span:first-child { color: #ecece7 !important; }
+#panel-reverse-pillars > div > span:last-child { color: #8f9aa6 !important; font-size: 12px !important; }
+#panel-reverse-pillars label {
+  min-width: 0;
+  min-height: 72px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px !important;
+  padding: 8px 4px;
+  border: 1px solid #445265 !important;
+  border-radius: 10px !important;
+  background: #111c28 !important;
+  box-shadow: none !important;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+#panel-reverse-pillars label:focus-within {
+  border-color: #e5bf86 !important;
+  box-shadow: 0 0 0 1px #e5bf8670 !important;
+}
+#panel-reverse-pillars label span { color: #9fb0c0 !important; font-size: 11px !important; }
+#panel-reverse-pillars label input {
+  width: 100%;
+  min-height: 30px !important;
+  padding: 0 !important;
+  color: #f7edda !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-family: "LXGW WenKai TC", "Songti SC", serif !important;
+  font-size: 19px !important;
+  letter-spacing: .16em;
+  text-align: center;
+}
+#panel-reverse-pillars label input::placeholder {
+  color: #6f7c89 !important;
+  letter-spacing: .16em;
+}
+@media (max-width: 350px) {
+  #panel-reverse-pillars label { min-height: 64px; }
+  #panel-reverse-pillars label input { font-size: 17px !important; }
+}
+
+/* 复选框：Tailwind preflight 把原生外观清掉了，勾选后看不到勾；统一换成暗色主题自绘勾选框 */
+input[type="checkbox"], #sec-intake input[type="checkbox"], [role="dialog"] input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid #64717b;
+  border-radius: 4px;
+  background: #111a24 !important;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+input[type="checkbox"]:checked, #sec-intake input[type="checkbox"]:checked, [role="dialog"] input[type="checkbox"]:checked {
+  background: #e5bf86 !important;
+  border-color: #e5bf86 !important;
+}
+input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 6px;
+  height: 11px;
+  border: solid #182230;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid #e5bf86;
+  outline-offset: 2px;
+}
+
+/* 点「开始排盘」重载后，先藏住面板直到命盘屏切换完成，防止闪一下生辰排盘 */
+html.h5-landing-pending .view-panel { opacity: 0 !important; pointer-events: none; }
