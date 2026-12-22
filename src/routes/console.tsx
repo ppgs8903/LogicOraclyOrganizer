@@ -47,6 +47,8 @@ function relations(chart: Chart): string[] {
 }
 
 function Wheel({ chart }: { chart: Chart }) {
+  const [rot, setRot] = useState(0);
+  const [drag, setDrag] = useState<number | null>(null);
   const active = useMemo(() => {
     const set = new Set(chart.pillars.map((p) => p.zhi));
     const cycle = chart.cycles[chart.currentCycle];
@@ -61,7 +63,12 @@ function Wheel({ chart }: { chart: Chart }) {
   });
   const idx = BRANCHES.map((b, i) => (active.has(b) ? i : -1)).filter((i) => i >= 0);
   return (
-    <svg viewBox="0 0 500 500" role="img" aria-label="地支作用星盘" style={{ display: 'block', width: '100%', maxWidth: 448, margin: '0 auto' }}>
+    <svg viewBox="0 0 500 500" role="img" aria-label="地支作用星盘（可拖拽旋转）"
+      style={{ display: 'block', width: '100%', maxWidth: 448, margin: '0 auto', cursor: 'grab', touchAction: 'none', transform: `rotate(${rot}deg)`, transition: drag === null ? 'transform .5s cubic-bezier(.34,1.8,.4,1)' : 'none' }}
+      onPointerDown={(e) => setDrag(e.clientX)}
+      onPointerMove={(e) => { if (drag !== null) { setRot((r) => r + (e.clientX - drag) / 3); setDrag(e.clientX); } }}
+      onPointerUp={() => { setDrag(null); setRot((r) => Math.round(r / 30) * 30); }}
+      onPointerLeave={() => { if (drag !== null) { setDrag(null); setRot((r) => Math.round(r / 30) * 30); } }}>
       <circle cx="250" cy="250" r="238" fill="none" stroke="#e7c486" opacity=".26" />
       <circle cx="250" cy="250" r="211" fill="none" stroke="#e7c486" opacity=".65" />
       <circle cx="250" cy="250" r="182" fill="none" stroke="#e7c486" opacity=".75" strokeWidth="1.6" />
@@ -88,6 +95,25 @@ function currentZodiacKey() {
   const now = new Date();
   const year = now.getMonth() === 0 || (now.getMonth() === 1 && now.getDate() < 4) ? now.getFullYear() - 1 : now.getFullYear();
   return keys[((year - 4) % 12 + 12) % 12];
+}
+
+function DailyDraw() {
+  const signs = [
+    ['上上', '云开见月，诸事顺遂，宜进取。'], ['上吉', '贵人相助，稳中求进。'],
+    ['中吉', '小有波折，守正待时。'], ['中平', '平常心是道，宜整理内务。'],
+    ['小吉', '微光初现，积小胜为大胜。'], ['宜守', '暂避锋芒，蓄势待发。'],
+  ] as const;
+  const day = Math.floor(Date.now() / 86400000);
+  const sign = signs[day % signs.length];
+  const [flipped, setFlipped] = useState(false);
+  return (
+    <div className="flip-scene">
+      <button type="button" className={`flip-card${flipped ? ' flipped' : ''}`} onClick={() => setFlipped((f) => !f)} aria-label="翻开今日签">
+        <span className="flip-face"><span className="mono">玄知国学</span><span className="sign">签</span><span>点击翻牌</span></span>
+        <span className="flip-face flip-back"><span className="sign">{sign[0]}</span><span>{sign[1]}</span><span className="mono">当日固定一签</span></span>
+      </button>
+    </div>
+  );
 }
 
 function ConsolePage() {
@@ -313,7 +339,14 @@ function ConsolePage() {
 
 </>)}
 
-        <section className="panel section" id="rules" style={{ padding: 20, marginTop: 16 }}>
+        
+        <section className="panel section" style={{ padding: 20, marginTop: 16, textAlign: 'center' }}>
+          <h2 style={{ fontSize: 20 }}>每日一签</h2>
+          <p className="mono">Daily Draw · 静心一念，翻牌揭晓</p>
+          <DailyDraw />
+        </section>
+
+<section className="panel section" id="rules" style={{ padding: 20, marginTop: 16 }}>
           <h2 style={{ fontSize: 20 }}>规则字典</h2>
           <p className="mono">Rule Dictionary</p>
           <p style={{ color: 'var(--muted)' }}>先识别关系，再按流派判定是否生效。外围维度独立，不纳入统计。</p>
