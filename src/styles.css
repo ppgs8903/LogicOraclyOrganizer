@@ -1,155 +1,137 @@
-
-:root{--bg:#081120;--panel:rgba(16,28,48,.72);--line:rgba(212,175,106,.35);--gold:#e8d5a8;--gold2:#c9a45c;--text:#f0ead8;--muted:#b9c4d0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(assets/app-night.webp) center bottom/cover no-repeat;filter:brightness(.92)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,10,20,.78),rgba(5,10,20,.45) 45%,rgba(5,10,20,.82))}
-a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:rgba(8,17,32,.72);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{font-size:24px;font-weight:800;letter-spacing:.18em;color:var(--text)}.brand small{display:block;font-size:11px;letter-spacing:.34em;color:var(--gold);font-weight:600}
-.links{display:flex;gap:28px;font-size:15px}.links a{color:var(--text)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:88px 0 72px}
-.eyebrow{color:var(--gold);letter-spacing:.3em;font-size:13px;font-weight:700}
-h1{font-size:64px;line-height:1.12;margin:18px 0 20px;letter-spacing:.02em}h1 em{font-style:normal;color:var(--gold)}
-.lead{font-size:19px;line-height:1.9;color:#dbe3ec;max-width:620px}
-.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:14px;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.05);font-weight:700}
-.btn.primary{background:linear-gradient(135deg,#e8c98d,#b98d45);color:#201708;border:none}
-.note{color:var(--muted);font-size:13px;margin-top:14px}
-.hero-art{position:relative;min-height:560px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(20,36,60,.55),rgba(8,17,32,.78));overflow:hidden;text-align:center;padding:34px 24px 26px}
-.hero-art .mountains{position:absolute;left:50%;bottom:96px;width:125%;transform:translateX(-50%);opacity:.55}
-.hero-art .dragon{position:relative;width:330px;max-width:78%;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5));animation:float 4s ease-in-out infinite}
-.hero-art .cloud{position:relative;width:430px;max-width:92%;margin-top:-74px}
-.hero-art p{position:relative;color:var(--gold);letter-spacing:.22em;font-weight:700}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.hero-art .dragon{animation:none}}
-section{padding:64px 0}.sec-title{font-size:38px;margin:0 0 14px}.sec-sub{color:var(--muted);line-height:1.9;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-.card{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:26px;backdrop-filter:blur(10px)}
-.card h3{margin:0 0 10px;font-size:20px;color:var(--gold)}.card p{margin:0;color:#cfd8e2;line-height:1.85}
-.zodiac{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:34px}
-.zodiac figure{margin:0;background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 8px 12px;text-align:center}
-.zodiac img{width:92px;height:92px;object-fit:contain}.zodiac figcaption{color:var(--gold);font-weight:700;margin-top:6px}
-.privacy{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
-.privacy .card{font-size:16px}.big{font-size:44px;font-weight:800;color:var(--gold)}
-.faq details{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px 24px;margin-top:14px}
-.faq summary{cursor:pointer;font-weight:700;font-size:17px}.faq p{color:#cfd8e2;line-height:1.9}
-footer{border-top:1px solid rgba(255,255,255,.1);background:rgba(5,10,20,.82);padding:44px 0 54px;color:var(--muted);line-height:1.9}
-.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}.foot-links{display:flex;gap:22px;flex-wrap:wrap}
-.doc{max-width:860px;margin:0 auto;padding:64px 28px 88px}.doc h1{font-size:42px}.doc h2{margin-top:38px;color:var(--gold);font-size:24px}.doc p,.doc li{color:#d5dde6;line-height:1.95;font-size:16px}.doc .date{color:var(--muted)}
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding:52px 0}h1{font-size:42px}.grid,.privacy{grid-template-columns:1fr}.zodiac{grid-template-columns:repeat(4,1fr)}.links{gap:16px;font-size:14px}.hero-art{min-height:460px}}
-
-/* 响应式：大屏 / 笔记本 / 平板 / 手机四档 */
-img{max-width:100%}
-.wrap{width:min(1180px,100% - 56px);padding:0}
-h1{font-size:clamp(38px,5.2vw,64px)}
-.lead{font-size:clamp(16px,1.5vw,19px)}
-.sec-title{font-size:clamp(28px,3.4vw,38px)}
-@media(min-width:1600px){.wrap{width:min(1320px,100% - 96px)}.hero{padding:110px 0 90px}}
-@media(max-width:1180px){.hero{gap:32px}.hero-art{min-height:500px}.zodiac{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}.links{gap:20px}}
-@media(max-width:860px){.wrap{width:calc(100% - 36px)}.nav{height:auto;min-height:64px;padding:10px 0;flex-wrap:wrap}.links{flex-wrap:wrap}.grid,.privacy{grid-template-columns:1fr}.zodiac{grid-template-columns:repeat(4,1fr);gap:10px}.zodiac img{width:68px;height:68px}section{padding:44px 0}.doc{padding:44px 0 64px}.doc h1{font-size:34px}}
-@media(max-width:560px){.zodiac{grid-template-columns:repeat(3,1fr)}.cta .btn{flex:1;justify-content:center}.brand{font-size:20px}.links{font-size:13px;gap:14px}.hero-art{min-height:420px;padding:24px 14px 20px}}
-
-/* Scroll-Driven Animations（原生滚动驱动，@supports 兜底） */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    section .card, .zodiac figure { animation: site-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    @keyframes site-reveal { from { opacity: 0; transform: translateY(26px); clip-path: inset(0 0 18% 0 round 20px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 20px); } }
-    .hero-art .dragon { animation: site-drift linear both; animation-timeline: scroll(); animation-range: 0 600px; }
-    @keyframes site-drift { to { transform: translateY(-34px) scale(.96); } }
-  }
+/* 玄知国学官网 · 横版紧凑重设计
+   字体：LXGW WenKai 霞鹜文楷（标题/正文）+ JetBrains Mono（干支数字） */
+:root{
+  --bg:#070f1d; --panel:rgba(255,255,255,.045); --line:rgba(212,175,106,.34);
+  --gold:#e3c98f; --gold-deep:#b98d45; --text:#f2ecdc; --muted:#a7b2c0;
+  --wrap:min(1180px,calc(100% - 40px));
 }
-/* Border Beam：Hero 卡边框扫光 */
-.hero-art { isolation: isolate; }
-.hero-art::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none;
-  background: conic-gradient(from var(--beam,0deg), transparent 0 74%, rgba(255,240,200,.95) 84%, transparent 94%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: site-beam 8s linear infinite; }
-@property --beam { syntax:'<angle>'; initial-value:0deg; inherits:false; }
-@keyframes site-beam { to { --beam:360deg; } }
-/* Spotlight：卡片悬停光晕跟随（变量由首页小脚本写入） */
-.card { position: relative; }
-.card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
-  background: radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(232,201,141,.16), transparent 65%); }
-.card:hover::after { opacity: 1; }
-/* Magnetic Button 基础过渡（位移由脚本写 transform） */
-.btn { transition: transform .35s cubic-bezier(.34,1.8,.4,1); will-change: transform; }
-/* Kinetic Typography：大标题字距呼吸 */
-h1 em { transition: letter-spacing .6s ease; }
-h1:hover em { letter-spacing: .05em; }
-@media (prefers-reduced-motion: reduce) { .hero-art::before { animation: none; } }
-
-/* ===== 生肖舞台卡：自己会动（浮动/呼吸/星环旋转/云漂/扫光） ===== */
-.zodiac-stage{position:relative;overflow:hidden;border-radius:28px;min-height:560px;
- background:radial-gradient(120% 90% at 50% 0%,#1d3a63 0%,#10233f 45%,#081120 100%);
- border:1px solid rgba(212,175,106,.45);box-shadow:0 34px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,200,.25);isolation:isolate}
-.zodiac-stage .stage-mountains{position:absolute;left:-6%;right:-6%;bottom:-4%;width:112%;opacity:.85;animation:stage-drift 14s ease-in-out infinite alternate}
-.zodiac-stage .stage-ring{position:absolute;left:50%;top:44%;width:min(460px,82%);aspect-ratio:1;transform:translate(-50%,-50%);
- border:1.5px dashed rgba(232,201,141,.55);border-radius:50%;animation:stage-spin 46s linear infinite}
-.zodiac-stage .stage-ring::before{content:"";position:absolute;inset:34px;border:1px solid rgba(232,201,141,.3);border-radius:50%}
-.zodiac-stage .stage-ring::after{content:"子 丑 寅 卯 辰 巳 午 未 申 酉 戌 亥";position:absolute;inset:-26px;display:grid;place-items:start center;
- color:rgba(232,213,168,.75);font-size:13px;letter-spacing:.9em;text-indent:.9em}
-.zodiac-stage .stage-glow{position:absolute;left:50%;top:44%;width:380px;height:380px;transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle,rgba(255,214,140,.42),rgba(255,214,140,0) 65%);animation:stage-breathe 4.6s ease-in-out infinite}
-.zodiac-stage .stage-animal{position:absolute;left:50%;top:44%;width:min(330px,62%);transform:translate(-50%,-54%);
- filter:drop-shadow(0 22px 30px rgba(0,0,0,.5));animation:stage-float 5.2s ease-in-out infinite;z-index:2}
-.zodiac-stage .stage-cloud{position:absolute;left:50%;top:63%;width:min(420px,78%);transform:translateX(-50%);z-index:3;
- filter:drop-shadow(0 14px 20px rgba(0,0,0,.45));animation:stage-cloud 7s ease-in-out infinite alternate}
-.zodiac-stage .stage-caption{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:4}
-.zodiac-stage .stage-caption b{display:block;font-size:30px;letter-spacing:.34em;text-indent:.34em;color:#fff3d6;
- background:linear-gradient(100deg,#b98d45,#fff3d6 45%,#e8c98d 60%,#b98d45);background-size:220% 100%;
- -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:stage-shine 5s linear infinite}
-.zodiac-stage .stage-caption span{color:var(--muted);letter-spacing:.28em;font-size:13px}
-.zodiac-stage .stage-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9b8;box-shadow:0 0 12px 3px rgba(255,214,140,.75);animation:stage-spark 3.4s ease-in-out infinite}
-@keyframes stage-float{0%,100%{transform:translate(-50%,-54%) rotate(-1.2deg)}50%{transform:translate(-50%,-62%) rotate(1.2deg)}}
-@keyframes stage-cloud{from{transform:translateX(-54%)}to{transform:translateX(-46%)}}
-@keyframes stage-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes stage-breathe{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
-@keyframes stage-drift{from{transform:translateX(-1.2%)}to{transform:translateX(1.2%)}}
-@keyframes stage-shine{to{background-position:-220% 0}}
-@keyframes stage-spark{0%,100%{opacity:.15;transform:translateY(0) scale(.7)}50%{opacity:1;transform:translateY(-16px) scale(1.15)}}
-.hero-art .dragon{animation:stage-float 5.2s ease-in-out infinite}
-.hero-art .cloud{animation:stage-cloud 7s ease-in-out infinite alternate}
-@media(prefers-reduced-motion:reduce){.zodiac-stage *,.hero-art .dragon,.hero-art .cloud{animation:none!important}}
-
-/* ===== TanStack 官网：三字体 =====
-   标题/正文 LXGW WenKai 霞鹜文楷（楷书仪式感，系统宋体回退）/ 数字干支 JetBrains Mono */
-body{font-family:"LXGW WenKai","Songti SC","STSong",serif}
-h1,h2,h3,.brand,.stage-caption b{font-family:"LXGW WenKai","Kaiti SC",serif}
-.mono,.pillar-gz{font-family:"JetBrains Mono",monospace}
-.site-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px clamp(18px,4vw,56px);background:rgba(8,17,32,.78);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
-.site-header .brand{font-size:24px;font-weight:700;letter-spacing:.18em;color:var(--text);text-decoration:none}
-.site-header nav{display:flex;gap:20px;flex-wrap:wrap}.site-header nav a{color:var(--muted);text-decoration:none}.site-header nav a:hover,.site-header nav a.active{color:var(--gold)}
-.site-footer{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:40px clamp(18px,4vw,56px);border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
-.site-footer nav{display:flex;gap:18px}.site-footer a{color:var(--gold);text-decoration:none}
-.page{max-width:1240px;margin:0 auto;padding:36px clamp(18px,4vw,40px) 80px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);background:var(--bg);
+  font-family:"LXGW WenKai","Songti SC","STSong",serif;font-size:16px;line-height:1.75}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:url(/LogicOraclyOrganizer/assets/app-night.webp) center bottom/cover;filter:brightness(.62)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(5,10,20,.9),rgba(5,10,20,.72) 45%,rgba(5,10,20,.94))}
+a{color:var(--gold)}
+h1,h2,h3{font-weight:700;line-height:1.3;margin:0}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.28em;color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-/* Hero Carousel */
-.hero-carousel{position:relative}
-.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;overscroll-behavior-x:contain}
-.hero-track::-webkit-scrollbar{display:none}
-.hero-slide{flex:0 0 100%;scroll-snap-align:start;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,4vw,52px)}
-.hero-slide h1,.hero-slide h2{font-size:clamp(38px,5vw,64px);line-height:1.15;margin:0 0 18px}
-.hero-slide p{color:var(--muted);font-size:18px;line-height:1.9}
-.carousel-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
-.carousel-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(10,18,32,.65);color:var(--gold);cursor:pointer;font-size:18px}
-.carousel-dot{width:44px;height:44px;border:none;background:transparent;cursor:pointer;display:grid;place-items:center}
-.carousel-dot i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);display:block;transition:all .3s}
-.carousel-dot[aria-current="true"] i{background:var(--gold);width:26px;border-radius:99px}
-@media(max-width:860px){.hero-slide{grid-template-columns:1fr;min-height:0}}
-/* Accordion FAQ/Blog */
+
+/* 顶栏 */
+.site-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:12px max(20px,calc((100% - 1180px)/2));background:rgba(7,15,29,.82);
+  backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.site-header .brand{font-size:20px;font-weight:700;letter-spacing:.22em;color:var(--text);text-decoration:none}
+.site-header nav{display:flex;gap:22px;flex-wrap:wrap}
+.site-header nav a{color:var(--muted);text-decoration:none;font-size:15px}
+.site-header nav a:hover,.site-header nav a.active{color:var(--gold)}
+.site-footer{width:var(--wrap);margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding:28px 0 36px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:14px}
+.site-footer nav{display:flex;gap:18px}.site-footer a{text-decoration:none}
+.page{width:var(--wrap);margin:0 auto;padding:28px 0 64px}
+.page>h1{font-size:30px;margin-bottom:18px}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;
+  border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:15px;
+  background:rgba(255,255,255,.04);transition:transform .35s cubic-bezier(.34,1.8,.4,1),background .2s}
+.btn:hover{background:rgba(212,175,106,.14)}.btn:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(135deg,#e8c98d,#b98d45);color:#211708;border:none;font-weight:700}
+
+/* 横版 Hero：16:7 舞台，左文右生肖 */
+.hero{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);
+  background:radial-gradient(110% 130% at 82% 0%,#21406e 0%,#10233f 48%,#081120 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.5);isolation:isolate}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;
+  padding:clamp(28px,4vw,48px);min-height:400px}
+.hero h1{font-size:clamp(34px,4.2vw,52px);letter-spacing:.04em;margin:10px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);max-width:34em;margin:0 0 22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:26px;color:var(--muted);font-size:13px}
+.hero-stats b{display:block;font-size:20px;color:var(--gold);font-family:"JetBrains Mono",monospace}
+
+/* 生肖舞台（横版内嵌，尺寸克制） */
+.zodiac-stage{position:relative;height:340px}
+.stage-mountains{position:absolute;left:-4%;right:-4%;bottom:0;width:108%;opacity:.8;animation:drift 14s ease-in-out infinite alternate}
+.stage-ring{position:absolute;left:50%;top:46%;width:270px;height:270px;transform:translate(-50%,-50%);
+  border:1.5px dashed rgba(232,201,141,.5);border-radius:50%;animation:spin 48s linear infinite}
+.stage-ring::before{content:"";position:absolute;inset:26px;border:1px solid rgba(232,201,141,.28);border-radius:50%}
+.stage-glow{position:absolute;left:50%;top:46%;width:240px;height:240px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,140,.4),transparent 65%);animation:breathe 4.6s ease-in-out infinite}
+.stage-animal{position:absolute;left:50%;top:46%;width:205px;transform:translate(-50%,-56%);z-index:2;
+  filter:drop-shadow(0 16px 22px rgba(0,0,0,.5));animation:floaty 5.2s ease-in-out infinite}
+.stage-cloud{position:absolute;left:50%;top:66%;width:260px;transform:translateX(-50%);z-index:3;
+  animation:cloudy 7s ease-in-out infinite alternate}
+.stage-caption{position:absolute;left:0;right:0;bottom:2px;text-align:center;z-index:4}
+.stage-caption b{font-size:20px;letter-spacing:.3em;text-indent:.3em;color:#fff3d6}
+.stage-caption span{display:block;color:var(--muted);font-size:12px;letter-spacing:.3em}
+@keyframes floaty{0%,100%{transform:translate(-50%,-56%) rotate(-1.2deg)}50%{transform:translate(-50%,-64%) rotate(1.2deg)}}
+@keyframes cloudy{from{transform:translateX(-54%)}to{transform:translateX(-46%)}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes breathe{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes drift{from{transform:translateX(-1%)}to{transform:translateX(1%)}}
+
+/* 横向生肖条 */
+.zodiac-strip{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.zodiac-strip::-webkit-scrollbar{display:none}
+.zodiac-strip figure{flex:0 0 86px;scroll-snap-align:start;margin:0;text-align:center;padding:12px 4px 8px;
+  border:1px solid rgba(255,255,255,.09);border-radius:16px;background:var(--panel);transition:transform .35s cubic-bezier(.34,1.8,.4,1)}
+.zodiac-strip figure:hover{transform:translateY(-4px) scale(1.04)}
+.zodiac-strip figure.current{border-color:var(--gold);background:rgba(212,175,106,.14)}
+.zodiac-strip img{width:56px;height:56px;object-fit:contain}
+.zodiac-strip figcaption{font-size:13px;color:var(--muted)}
+.zodiac-strip figure.current figcaption{color:var(--gold)}
+
+/* 区块与卡片 */
+.section{margin-top:44px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}
+.section-head h2{font-size:24px;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px;
+  backdrop-filter:blur(10px);transition:transform .35s cubic-bezier(.34,1.8,.4,1),border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--line)}
+.card h3{font-size:18px;color:var(--gold);margin-bottom:8px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+
+/* 横版下载横幅 */
+.download-banner{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-top:44px;
+  border:1px solid var(--line);border-radius:24px;padding:28px clamp(24px,4vw,44px);
+  background:linear-gradient(100deg,rgba(33,64,110,.55),rgba(8,17,32,.75))}
+.download-banner h2{font-size:26px;margin:8px 0 10px}
+.download-banner p{color:var(--muted);margin:0 0 18px}
+.download-banner img{width:190px;border-radius:16px;border:1px solid var(--line)}
+.ios-url{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all}
+
+/* 手风琴 */
 .accordion{border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;background:var(--panel)}
 .accordion details{border-bottom:1px solid rgba(255,255,255,.08)}
-.accordion summary{min-height:56px;display:flex;align-items:center;padding:14px 20px;cursor:pointer;font-size:18px;color:var(--gold);list-style:none}
+.accordion summary{min-height:52px;display:flex;align-items:center;padding:12px 20px;cursor:pointer;
+  font-size:17px;color:var(--gold);list-style:none}
 .accordion summary::-webkit-details-marker{display:none}
-.accordion .acc-body{padding:0 20px 20px;color:var(--muted);line-height:1.95}
-/* 3D flip draw */
-.flip-scene{perspective:1200px;width:min(340px,86vw);aspect-ratio:3/4.4;margin:24px auto}
-.flip-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer;border:none;background:none;padding:0}
+.accordion .acc-body{padding:0 20px 18px;color:var(--muted)}
+
+/* 翻牌 */
+.flip-scene{perspective:1200px;width:min(300px,84vw);aspect-ratio:3/4.2;margin:22px auto}
+.flip-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer;border:none;background:none;padding:0;font:inherit;color:inherit}
 .flip-card.flipped{transform:rotateY(180deg)}
-.flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#1d3a63,#081120 75%)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center;
+  background:radial-gradient(120% 90% at 50% 0%,#1d3a63,#081120 75%)}
 .flip-back{transform:rotateY(180deg)}
-.flip-face .sign{font-family:"LXGW WenKai",serif;font-size:44px;color:#fff3d6;letter-spacing:.2em}
-@media(prefers-reduced-motion:reduce){.flip-card{transition:none}}
+.flip-face .sign{font-size:40px;color:#fff3d6;letter-spacing:.2em}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;min-height:0}
+  .zodiac-stage{height:300px}
+  .grid{grid-template-columns:1fr 1fr}
+  .download-banner{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .site-header nav{gap:14px}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero-stats{gap:18px}}
+@media(prefers-reduced-motion:reduce){
+  .stage-animal,.stage-cloud,.stage-ring,.stage-glow,.stage-mountains{animation:none!important}
+  .flip-card{transition:none}html{scroll-behavior:auto}
+}
