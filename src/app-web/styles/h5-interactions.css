@@ -137,3 +137,4 @@ body .pc-console nav.h5-star-nav[aria-label="H5 底部导航"]{display:none!impo
 /* PC：去掉难看的光照/光晕效果 */
 .pc-console *{box-shadow:none!important;text-shadow:none!important}
 .pc-console .h5-stardust,.pc-console canvas{display:none!important}
+.pc-console .h5-intake-heading h1{white-space:nowrap;word-break:keep-all}
