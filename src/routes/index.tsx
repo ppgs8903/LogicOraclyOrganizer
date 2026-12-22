@@ -76,8 +76,8 @@ function Home() {
               <p><a className="btn primary" href="https://apps.apple.com/app/id6796499456">App Store 打开</a></p>
             </div>
             <div className="card ios-card">
-              <img src="/LogicOraclyOrganizer/assets/ios-qr.png" alt="iOS App Store 二维码" />
-              <div><h2>iOS 二维码</h2><p className="ios-url">https://apps.apple.com/app/id6796499456</p></div>
+              <img src="/LogicOraclyOrganizer/assets/ios-poster.png" alt="玄知国学 iOS 下载海报" />
+              <div><h2>iOS 下载海报</h2><p className="ios-url">https://apps.apple.com/app/id6796499456</p></div>
             </div>
           </article>
         </div>
