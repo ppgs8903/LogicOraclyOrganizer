@@ -51,3 +51,32 @@ h1{font-size:clamp(38px,5.2vw,64px)}
 @media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}.links{gap:20px}}
 @media(max-width:860px){.wrap{width:calc(100% - 36px)}.nav{height:auto;min-height:64px;padding:10px 0;flex-wrap:wrap}.links{flex-wrap:wrap}.grid,.privacy{grid-template-columns:1fr}.zodiac{grid-template-columns:repeat(4,1fr);gap:10px}.zodiac img{width:68px;height:68px}section{padding:44px 0}.doc{padding:44px 0 64px}.doc h1{font-size:34px}}
 @media(max-width:560px){.zodiac{grid-template-columns:repeat(3,1fr)}.cta .btn{flex:1;justify-content:center}.brand{font-size:20px}.links{font-size:13px;gap:14px}.hero-art{min-height:420px;padding:24px 14px 20px}}
+
+/* Scroll-Driven Animations（原生滚动驱动，@supports 兜底） */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    section .card, .zodiac figure { animation: site-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes site-reveal { from { opacity: 0; transform: translateY(26px); clip-path: inset(0 0 18% 0 round 20px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 20px); } }
+    .hero-art .dragon { animation: site-drift linear both; animation-timeline: scroll(); animation-range: 0 600px; }
+    @keyframes site-drift { to { transform: translateY(-34px) scale(.96); } }
+  }
+}
+/* Border Beam：Hero 卡边框扫光 */
+.hero-art { isolation: isolate; }
+.hero-art::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none;
+  background: conic-gradient(from var(--beam,0deg), transparent 0 74%, rgba(255,240,200,.95) 84%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: site-beam 8s linear infinite; }
+@property --beam { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+@keyframes site-beam { to { --beam:360deg; } }
+/* Spotlight：卡片悬停光晕跟随（变量由首页小脚本写入） */
+.card { position: relative; }
+.card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+  background: radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(232,201,141,.16), transparent 65%); }
+.card:hover::after { opacity: 1; }
+/* Magnetic Button 基础过渡（位移由脚本写 transform） */
+.btn { transition: transform .35s cubic-bezier(.34,1.8,.4,1); will-change: transform; }
+/* Kinetic Typography：大标题字距呼吸 */
+h1 em { transition: letter-spacing .6s ease; }
+h1:hover em { letter-spacing: .05em; }
+@media (prefers-reduced-motion: reduce) { .hero-art::before { animation: none; } }

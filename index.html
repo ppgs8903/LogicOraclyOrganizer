@@ -27,4 +27,22 @@
 <details><summary>我的出生信息会上传吗？</summary><p>不会。排盘计算全部在本机离线完成，资料只存设备本地。</p></details>
 <details><summary>解读结果能当决策依据吗？</summary><p>不能。内容按传统规则自动推算，仅供文化参考与自我了解；健康、财务与重大人生决定请咨询专业人士。</p></details>
 <details><summary>不知道出生时辰怎么办？</summary><p>可以先按已知信息排盘，时柱相关解读请谨慎看待；后续版本会提供「时辰不详」的降级说明。</p></details>
-</section></main><footer><div class="wrap foot"><div><strong style="color:var(--text)">玄知国学</strong><br>内容按传统排盘规则自动推算，仅供传统文化参考与自我了解，不构成医疗、法律、投资或人生决策建议。</div><div class="foot-links"><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><a href="support.html">支持与联系</a></div></div></footer></body></html>
+</section></main><footer><div class="wrap foot"><div><strong style="color:var(--text)">玄知国学</strong><br>内容按传统排盘规则自动推算，仅供传统文化参考与自我了解，不构成医疗、法律、投资或人生决策建议。</div><div class="foot-links"><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><a href="support.html">支持与联系</a></div></div></footer><script>
+// Spotlight 光晕跟随 + Magnetic Button（仅精确指针，减弱动态时跳过）
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+  document.querySelectorAll('.btn.primary').forEach((btn) => {
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect();
+      btn.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .18}px, ${(e.clientY - r.top - r.height/2) * .28}px)`;
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+  });
+}
+</script></body></html>
