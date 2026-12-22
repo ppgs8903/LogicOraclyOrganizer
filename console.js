@@ -64,7 +64,10 @@ $('btn-compat').addEventListener('click',()=>{
    <div class="bars">${r.elements.map(e=>`<div class="bar"><span>${e.name}</span><div class="track"><div class="fill" style="width:${Math.max(e.a,e.b)}%"></div></div><span>${e.a}% / ${e.b}%</span></div>`).join('')}</div>`;
 });
 document.querySelectorAll('.zcell').forEach(cell=>{
-  if(localStorage.getItem('xuanzhi.zodiac.v1')===cell.dataset.zodiac)cell.classList.add('selected');
+  const now=new Date();const zy=(now.getMonth()===0||(now.getMonth()===1&&now.getDate()<4))?now.getFullYear()-1:now.getFullYear();
+  const currentKey=['rat','ox','tiger','rabbit','dragon','snake','horse','goat','monkey','rooster','dog','pig'][((zy-4)%12+12)%12];
+  const chosen=localStorage.getItem('xuanzhi.zodiac.v1')||currentKey;
+  if(chosen===cell.dataset.zodiac){cell.classList.add('selected');document.getElementById('zodiac-note').textContent='当前显示：'+cell.textContent.trim()+(chosen===currentKey?'（今年生肖）':'（你的选择）');}
   cell.addEventListener('click',()=>{
     document.querySelectorAll('.zcell').forEach(c=>c.classList.toggle('selected',c===cell));
     localStorage.setItem('xuanzhi.zodiac.v1',cell.dataset.zodiac);

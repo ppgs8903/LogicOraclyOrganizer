@@ -4,7 +4,7 @@
 <p class="lead">公历、农历、四柱反推三种排盘方式，真太阳时与历史夏令时校准；命盘详情、专业解读、双人合盘、运势趋势，一次看清。全部计算在本机离线完成，不联网、不收集、无账号。</p>
 <div class="cta"><a class="btn primary" href="console.html">进入 PC 控制台</a><a class="btn" href="use.html">移动版使用页</a><a class="btn" href="#features">看看功能</a></div>
 <p class="note">网页版可直接排盘，数据只存你的浏览器；iPhone 版准备中。</p></div>
-<div class="hero-art"><img class="mountains" src="assets/zodiac/mountains.webp" alt=""><img class="dragon" src="assets/zodiac/dragon.webp" alt="生肖龙"><img class="cloud" src="assets/zodiac/cloud.webp" alt=""><p>十二生肖 · 祥云山水</p></div></div>
+<div class="hero-art"><img class="mountains" src="assets/zodiac/mountains.webp" alt=""><img class="dragon" id="hero-zodiac" src="assets/zodiac/horse.webp" alt="今年生肖马"><img class="cloud" src="assets/zodiac/cloud.webp" alt=""><p id="hero-zodiac-label">今年生肖 · 马 · 祥云山水</p></div></div>
 
 <section id="features"><h2 class="sec-title">认真排盘，不堆概念</h2><p class="sec-sub">只做真实存在的功能：排得准、讲得清、数据不出手机。</p>
 <div class="grid">
@@ -45,4 +45,11 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
     btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
   });
 }
+</script><script>
+// Hero 显示当前年份生肖（立春约2月4日换年），不固定默认龙
+(function(){var names=[['rat','鼠'],['ox','牛'],['tiger','虎'],['rabbit','兔'],['dragon','龙'],['snake','蛇'],['horse','马'],['goat','羊'],['monkey','猴'],['rooster','鸡'],['dog','狗'],['pig','猪']];
+var now=new Date();var y=(now.getMonth()===0||(now.getMonth()===1&&now.getDate()<4))?now.getFullYear()-1:now.getFullYear();
+var cur=names[((y-4)%12+12)%12];var img=document.getElementById('hero-zodiac');var label=document.getElementById('hero-zodiac-label');
+if(img){img.src='assets/zodiac/'+cur[0]+'.webp';img.alt='今年生肖'+cur[1];}
+if(label)label.textContent='今年生肖 · '+cur[1]+' · 祥云山水';})();
 </script></body></html>
