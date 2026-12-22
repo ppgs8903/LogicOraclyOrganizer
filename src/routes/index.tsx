@@ -23,7 +23,7 @@ const PLATFORMS = {
   web: { label: '网页端', version: 'v1.0.0 · 在线版', req: 'Chrome / Safari / Edge / Firefox',
     title: '玄知国学 · PC 控制台', desc: '无需安装，打开浏览器即可宽屏排盘，查看星盘、四柱与大运。',
     features: ['即开即用，免安装', '与 App 同一计算引擎', '档案只保存在本机浏览器', '键盘导航友好'],
-    action: '进入 PC 控制台', href: '/LogicOraclyOrganizer/console.html', meta: '免费开放 · 本地计算' },
+    action: '进入 PC 控制台', href: '/LogicOraclyOrganizer/console/', meta: '免费开放 · 本地计算' },
 } as const;
 
 function Header() {
@@ -33,7 +33,7 @@ function Header() {
       <nav className="nav">
         <a href="#about">品牌理念</a><a href="#highlights">核心特色</a>
         <a href="#download">全端获取</a><a href="/LogicOraclyOrganizer/faq.html">常见问题</a>
-        <a href="/LogicOraclyOrganizer/console.html">PC 控制台</a>
+        <a href="/LogicOraclyOrganizer/console/">PC 控制台</a>
       </nav>
       <a className="btn primary" href="https://apps.apple.com/app/id6796499456">立即下载</a>
     </div></header>
@@ -61,7 +61,7 @@ function Home() {
             <span className="badge mono">{s.kicker}</span>
             <h1>{s.title}</h1><p>{s.body}</p>
             <div className="cta">
-              <a className="btn primary" href="/LogicOraclyOrganizer/console.html">进入 PC 控制台 →</a>
+              <a className="btn primary" href="/LogicOraclyOrganizer/console/">进入 PC 控制台 →</a>
               <a className="btn" href="#about">探索品牌理念</a>
             </div>
           </div>

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
-    "build": "vite build && cp dist/client/console/index.html dist/client/console.html",
+    "build": "vite build && printf '%s' '<!doctype html><meta charset=utf-8><meta http-equiv=refresh content=\"0;url=/LogicOraclyOrganizer/console/\"><title>玄知国学 PC 控制台</title>' > dist/client/console.html",
     "preview": "vite preview --port 3000",
     "typecheck": "tsc --noEmit"
   },
