@@ -630,7 +630,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           version: 'v1.0.0 · 2026.12',
           req: 'iOS 16.0+ / iPadOS 16.0+',
           title: '玄知国学 · iPhone & iPad 版',
-          desc: '随身携带的清雅历书，支持触控星盘缩放、每日节律提醒与深色护眼阅读。',
+          desc: '随身携带的清雅历书，支持八字排盘、大运流年与深色护眼阅读。',
           features: [
             'App Store 免费获取，无内购与广告',
             '适配灵动岛与桌面每日干支小组件',
@@ -650,10 +650,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             '即开即用，跨系统免安装直接体验',
             '支持临时访客排盘，不留本地痕迹',
             '完整支持键盘导航与桌面级快捷键',
-            '登录账号即可同步云端个人档案'
+            '档案只保存在本机浏览器'
           ],
           actionLabel: '立即开启网页端体验',
-          meta: '免费开放 · 全端数据实时互通',
+          meta: '免费开放 · 本地计算',
           feedback: '网页端工作台已就绪，正在为您开启。'
         }
       };
@@ -669,7 +669,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var elMeta = document.getElementById('platform-meta');
       var elFeedback = document.getElementById('platform-feedback');
       var elFeedbackText = document.getElementById('platform-feedback-text');
-      var currentPlatformKey = 'macos';
+      var currentPlatformKey = 'ios';
 
       function selectPlatform(key) {
         var data = platforms[key];
@@ -699,7 +699,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       platformTabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-          selectPlatform(tab.getAttribute('data-platform-tab') || 'macos');
+          selectPlatform(tab.getAttribute('data-platform-tab') || 'ios');
         });
       });
 

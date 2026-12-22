@@ -567,6 +567,13 @@ function render(chart){
  // energy percents in order 木火土金水
  var pcts=[...document.querySelectorAll('*')].filter(function(e){return e.children.length===0&&/^\d+\.\d%$/.test(e.textContent.trim())});
  chart.energy.forEach(function(en,i){if(pcts[i])pcts[i].textContent=en.value.toFixed(1)+'%'});
+ var bars=[...document.querySelectorAll('div')].filter(function(e){return e.style&&/%$/.test(e.style.width||'')});
+ chart.energy.forEach(function(en,i){if(bars[i])bars[i].style.width=en.value+'%'});
+ document.querySelectorAll('*').forEach(function(e){if(e.children.length===0){
+  if(e.textContent.includes('示例能量'))e.textContent='五行能量已归一化，按本命四柱计算。';
+  if(e.textContent.includes('示例曲线'))e.textContent='约 '+chart.qiyun.years+' 岁起运 · 规则模型分';
+  if(e.textContent.includes('固定示例命盘'))e.textContent='命盘由本地引擎实时计算 · 判定与曲线为规则模型 · 档案只存本机';
+ }});;
  // result cards
  var cards=[
   ['日主 / 身强弱',chart.dayMaster.stem+chart.dayMaster.element+' · '+chart.strength.label],
@@ -593,7 +600,7 @@ $('f-go').onclick=function(){
 $('f-compat').onclick=function(){
  try{
   var a=XuanzhiEngine.computeChart(readInput());
-  var other=prompt('对方出生日期（YYYY-MM-DD）');if(!other)return;
+  var other=document.getElementById('f-date2').value;if(!other)throw new Error('请先填写对方生日');
   var d=other.split('-').map(Number);
   var b=XuanzhiEngine.computeChart({name:'对方',gender:a.input.gender==='male'?'female':'male',mode:'solar',
    year:d[0],month:d[1],day:d[2],hour:12,minute:0,longitude:a.input.longitude,trueSolar:a.input.trueSolar});
@@ -618,6 +625,7 @@ $('f-compat').onclick=function(){
    <label class="text-sm text-muted">出生地经度<input id="f-lon" type="number" step="0.01" value="116.40" class="mt-1 block min-h-11 w-28 rounded-lg border border-line bg-surface-elevated px-3 text-ink"></label>
    <label class="flex min-h-11 items-center gap-2 text-sm text-muted"><input id="f-solar" type="checkbox" checked>真太阳时</label>
    <button id="f-go" class="min-h-11 rounded-lg bg-gold px-6 font-semibold text-on-primary">排盘</button>
+   <label class="text-sm text-muted">对方生日<input id="f-date2" type="date" class="mt-1 block min-h-11 rounded-lg border border-line bg-surface-elevated px-3 text-ink"></label>
    <button id="f-compat" class="min-h-11 rounded-lg border border-line bg-surface px-5 text-ink">双人合盘</button>
   </div>
   <p id="f-msg" class="mt-3 text-sm text-muted">填写生辰后排盘，下方星盘、四柱、五行、大运流年将按你的命盘更新；数据只保存在本机浏览器。</p>
