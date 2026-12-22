@@ -7,7 +7,7 @@ export default defineConfig({
   base: '/LogicOraclyOrganizer/',
   plugins: [
     tanstackStart({
-      prerender: { enabled: true, crawlLinks: true },
+      prerender: { enabled: true, crawlLinks: false },
     }),
     react(),
   ],

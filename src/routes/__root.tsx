@@ -1,9 +1,9 @@
-import { HeadContent, Link, Outlet, Scripts, createRootRoute, useLocation } from '@tanstack/react-router';
+import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import '@fontsource/jetbrains-mono/400.css';
 import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import 'lxgw-wenkai-webfont/lxgwwenkai-bold.css';
-import '../styles.css';
+import '../design.css';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -21,31 +21,9 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
-  const isHome = useLocation({ select: (l) => l.pathname === '/' || l.pathname.endsWith('/LogicOraclyOrganizer/') });
-  if (isHome) return (<RootDocument><Outlet /></RootDocument>);
   return (
     <RootDocument>
-      <header className="site-header">
-        <Link to="/" className="brand"><i>玄</i>玄知 / 国学</Link>
-        <nav>
-          <Link to="/">首页</Link>
-          <a href="/LogicOraclyOrganizer/console.html">PC 控制台</a>
-          <a href="/LogicOraclyOrganizer/faq.html">常见问题</a>
-          <a href="https://apps.apple.com/app/id6796499456">iOS 下载</a>
-        </nav>
-      </header>
       <Outlet />
-      <footer className="site-footer">
-        <div>
-          <strong>玄知国学</strong>
-          <p>内容仅供传统文化参考与自我了解，不构成医疗、法律、投资或人生决策建议。</p>
-        </div>
-        <nav>
-          <a href="/LogicOraclyOrganizer/privacy.html">隐私政策</a>
-          <a href="/LogicOraclyOrganizer/terms.html">服务条款</a>
-          <a href="/LogicOraclyOrganizer/support.html">支持与联系</a>
-        </nav>
-      </footer>
     </RootDocument>
   );
 }
