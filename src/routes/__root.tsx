@@ -24,7 +24,7 @@ function RootComponent() {
   return (
     <RootDocument>
       <header className="site-header">
-        <Link to="/" className="brand">玄知国学</Link>
+        <Link to="/" className="brand"><i>玄</i>玄知 / 国学</Link>
         <nav>
           <Link to="/">首页</Link>
           <a href="/LogicOraclyOrganizer/console.html">PC 控制台</a>
