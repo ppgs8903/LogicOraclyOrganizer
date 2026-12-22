@@ -142,3 +142,8 @@ h2{position:relative}
 body .pc-console nav.h5-star-nav[aria-label="H5 底部导航"]{display:none!important}
 .pc-console .max-w-md{max-width:1080px!important;width:100%}
 .pc-tabs{padding:16px}
+.pc-tabs{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+.pc-tabs button{flex:0 0 auto;color:#c7d2e4;border-color:#33465f;background:rgba(25,38,58,.65)}
+.pc-tabs button:hover{color:#f4e6cb;border-color:#e7c486}
+.pc-tabs button[aria-selected="true"]{color:#18130a}
+.pc-tabs a{flex:0 0 auto;color:#c7d2e4!important}
