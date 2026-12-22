@@ -16,8 +16,8 @@ const intakeSchema = z.object({
 });
 type IntakeValues = z.infer<typeof intakeSchema>;
 import { createFileRoute } from '@tanstack/react-router';
-import { computeChart, type BaziInput, type Chart } from '../lib/bazi';
-import { computeCompat } from '../lib/compat';
+import { computeChart, dimScoreOf, type BaziInput, type Chart } from '../lib/bazi';
+import { computeCompat, type CompatResult } from '../lib/compat';
 
 export const Route = createFileRoute('/console')({ component: ConsolePage });
 
@@ -93,6 +93,7 @@ function currentZodiacKey() {
 function ConsolePage() {
   const { register, handleSubmit, getValues, formState: { errors } } = useForm<IntakeValues>({ resolver: zodResolver(intakeSchema), defaultValues: { name: '', gender: 'male', mode: 'solar', date: '', time: '12:00', lon: 116.4, solar: true, date2: '' } });
   const [chart, setChart] = useState<Chart | null>(null);
+  const [compatResult, setCompatResult] = useState<CompatResult | null>(null);
   const [msg, setMsg] = useState('尚未排盘：填写生辰后，下方星盘、四柱、五行与大运将按你的命盘呈现。数据只保存在本机浏览器。');
   
   function readInput(values: IntakeValues): BaziInput {
@@ -119,9 +120,10 @@ function ConsolePage() {
       const d = (values.date2 ?? '').split('-').map(Number);
       if (d.length < 3 || !d[0]) throw new Error('请先填写对方生日');
       const b = computeChart({ name: '对方', gender: a.input.gender === 'male' ? 'female' : 'male', mode: 'solar', year: d[0], month: d[1], day: d[2], hour: 12, minute: 0, longitude: a.input.longitude, trueSolar: a.input.trueSolar });
-      const r = computeCompat(a, b) as unknown as { score: number; summary?: string; verdict?: string };
+      const r = computeCompat(a, b);
       setChart(a);
-      setMsg(`合盘参考分 ${Math.round(r.score)} · ${r.summary ?? r.verdict ?? '五行互补与日主关系见详细解读'}`);
+      setCompatResult(r);
+      setMsg(`合盘参考分 ${Math.round(r.score)} · ${r.advantage.tag}`);
     } catch (e) { setMsg(e instanceof Error ? e.message : '合盘失败'); }
   });
 
@@ -252,7 +254,63 @@ function ConsolePage() {
           </>
         )}
 
-        <section className="panel section" id="rules" style={{ padding: 20, marginTop: 16 }}>
+        
+            <section className="panel section" style={{ padding: 20, marginTop: 16 }}>
+              <h2 style={{ fontSize: 20 }}>命盘详情</h2>
+              <p className="mono">Chart Detail · 与 App 同口径</p>
+              <table><thead><tr><th>柱</th><th>干支</th><th>十神</th><th>藏干（十神）</th><th>纳音</th><th>十二长生</th><th>神煞</th></tr></thead>
+                <tbody>{chart.pillars.map((p) => (
+                  <tr key={p.key}><td>{p.name}</td><td style={{ color: 'var(--gold-heading)' }}>{p.gz}</td><td>{p.god}</td>
+                  <td>{p.hiddenText}</td><td>{p.nayin}</td><td>{p.dishi}</td><td>{p.shensha.join('、') || '—'}</td></tr>
+                ))}</tbody></table>
+              <div className="result-grid">
+                {[
+                  ['身强弱', `${chart.strength.label} · 同类能量 ${(chart.strength.ratio * 100).toFixed(0)}% · 四因分 ${chart.strength.score}（得令 ${chart.strength.basis.month} / 得地 ${chart.strength.basis.roots} / 得生得助 ${chart.strength.basis.support}）`],
+                  ['喜用神', `用 ${chart.favored.yong} · 喜 ${chart.favored.joy} · 忌 ${chart.favored.avoid}（${chart.favored.basis}${chart.favored.climate ? ' · ' + chart.favored.climate : ''}）${chart.favored.reason}`],
+                  ['胎元 / 命宫 / 身宫 / 旬空', `${chart.palaces.taiyuan} / ${chart.palaces.minggong} / ${chart.palaces.shengong} / ${chart.palaces.kongwang}`],
+                  ['星宿', `${chart.xiu.name} · ${chart.xiu.luck}`],
+                  ['农历', chart.lunarText],
+                  ['起运', `${chart.qiyun.years} 岁 ${chart.qiyun.months} 个月 ${chart.qiyun.days} 天起运`],
+                ].map(([title, body]) => <div className="result" key={title}><b>{title}</b>{body}</div>)}
+              </div>
+            </section>
+
+            <section className="panel section" style={{ padding: 20, marginTop: 16 }}>
+              <h2 style={{ fontSize: 20 }}>运势趋势</h2>
+              <p className="mono">Trend · 规则模型分，非预测</p>
+              <div className="result-grid">
+                {(['综合', '事业', '财运', '情感'] as const).map((dim) => {
+                  const year = chart.liunian.find((y) => y.year === new Date().getFullYear());
+                  const score = year ? dimScoreOf(chart.dayMaster.stem, year.gz, chart.favored, dim, chart.input.gender) : 0;
+                  return <div className="result" key={dim}><b>{dim} · {score}</b>
+                    <span className="bar" style={{ display: 'block', marginTop: 8 }}><i style={{ width: `${score}%`, background: 'var(--gold)' }} /></span>
+                    <span>{year ? `${year.year} ${year.gz} · ${year.ganGod}` : ''}</span></div>;
+                })}
+              </div>
+              <h3 style={{ fontSize: 17, margin: '20px 0 8px' }}>今年流月</h3>
+              <table><thead><tr><th>月份</th><th>干支</th><th>十神</th><th>模型分</th></tr></thead>
+                <tbody>{chart.liuyue.map((m) => (
+                  <tr key={m.month}><td>{m.month} 月</td><td style={{ color: 'var(--gold-heading)' }}>{m.gz}</td><td>{m.ganGod}</td><td>{m.score}</td></tr>
+                ))}</tbody></table>
+            </section>
+
+            {compatResult && (
+              <section className="panel section" style={{ padding: 20, marginTop: 16 }}>
+                <h2 style={{ fontSize: 20 }}>双人合盘 · 参考分 {Math.round(compatResult.score)}</h2>
+                <p className="mono">Compatibility</p>
+                <div className="result-grid">
+                  <div className="result"><b>{compatResult.advantage.tag}</b>{compatResult.advantage.body}</div>
+                  <div className="result"><b>{compatResult.conflict.tag}</b>{compatResult.conflict.body}</div>
+                  <div className="result"><b>合冲明细</b>
+                    六合 {compatResult.matches.he.join('、') || '—'} · 三合 {compatResult.matches.sanHe.join('、') || '—'} ·
+                    冲 {compatResult.matches.chong.join('、') || '—'} · 刑 {compatResult.matches.xing.join('、') || '—'}</div>
+                  <div className="result"><b>五行对比</b>
+                    {compatResult.elements.map((e) => `${e.name} ${e.a.toFixed(0)}% / ${e.b.toFixed(0)}%`).join(' · ')}</div>
+                </div>
+              </section>
+            )}
+
+<section className="panel section" id="rules" style={{ padding: 20, marginTop: 16 }}>
           <h2 style={{ fontSize: 20 }}>规则字典</h2>
           <p className="mono">Rule Dictionary</p>
           <p style={{ color: 'var(--muted)' }}>先识别关系，再按流派判定是否生效。外围维度独立，不纳入统计。</p>
