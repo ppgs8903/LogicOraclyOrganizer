@@ -16,7 +16,6 @@ function currentZodiac() {
 }
 
 function Home() {
-  const zodiac = currentZodiac();
   return (
     <main className="page">
       <section className="hero">
@@ -36,18 +35,9 @@ function Home() {
           <span className="on">01 · 品牌愿景</span>
           <span>02 · 天文历算精度</span>
           <span>03 · 案头器物体验</span>
-          <span style={{ marginLeft: 'auto' }}>今年生肖 · {zodiac[1]} · {zodiac[2]}</span>
-        </div>
+                  </div>
       </section>
 
-      <div className="zodiac-strip" aria-label="十二生肖">
-        {ZODIACS.map(([key, label, branch]) => (
-          <figure key={key} className={key === zodiac[0] ? 'current' : undefined}>
-            <img src={`/LogicOraclyOrganizer/assets/zodiac/${key}.webp`} alt={`属${label}`} loading="lazy" />
-            <figcaption>{label} · {branch}{key === zodiac[0] ? ' · 今年' : ''}</figcaption>
-          </figure>
-        ))}
-      </div>
 
       <section className="section panel">
         <div className="about-grid">
@@ -114,7 +104,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="section panel download-banner">
+      <section className="section panel">
         <div>
           <p className="mono">All-Platform Access</p>
           <h2>全平台免费开放，即刻下载体验</h2>
@@ -126,8 +116,7 @@ function Home() {
           </p>
           <p className="ios-url">https://apps.apple.com/app/id6796499456</p>
         </div>
-        <img src="/LogicOraclyOrganizer/assets/ios-poster.png" alt="玄知国学 iOS 下载海报" />
-      </section>
+              </section>
     </main>
   );
 }
