@@ -138,3 +138,9 @@ body .pc-console nav.h5-star-nav[aria-label="H5 底部导航"]{display:none!impo
 .pc-console *{box-shadow:none!important;text-shadow:none!important}
 .pc-console .h5-stardust,.pc-console canvas{display:none!important}
 .pc-console .h5-intake-heading h1{white-space:nowrap;word-break:keep-all}
+@media (min-width:1024px){
+  .pc-console #sec-intake .intro-visual{display:none!important}
+  .pc-console #sec-intake [data-component-id="card-intake-form"]{grid-column:2;grid-row:2 / span 2}
+  .pc-console #sec-intake .h5-zodiac{grid-column:1;grid-row:2}
+  .pc-console #sec-intake .h5-ad-slot{grid-column:1;grid-row:3}
+}
