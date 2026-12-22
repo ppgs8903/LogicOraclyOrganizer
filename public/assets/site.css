@@ -1,0 +1,48 @@
+/* Static pages (faq/privacy/terms/support) utility subset.
+   These pages are plain HTML in public/ and use Tailwind-style class names;
+   this file provides exactly the utilities they reference so they do not
+   depend on the React bundle's hashed CSS. Keep in sync when editing them. */
+*{box-sizing:border-box}
+body{margin:0}
+h1{margin:0}
+ul{margin:0;padding-left:20px}
+.sticky{position:sticky}
+.top-0{top:0}
+.z-50{z-index:50}
+.border-b{border-bottom:1px solid}
+.border-t{border-top:1px solid}
+.border-\[\#273449\]{border-color:#273449}
+.bg-\[\#0b1321f5\]{background-color:rgba(11,19,33,.96)}
+.backdrop-blur-md{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.mx-auto{margin-left:auto;margin-right:auto}
+.max-w-\[1100px\]{max-width:1100px}
+.max-w-\[860px\]{max-width:860px}
+.flex{display:flex}
+.flex-wrap{flex-wrap:wrap}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap-4{gap:16px}
+.gap-5{gap:20px}
+.px-5{padding-left:20px;padding-right:20px}
+.py-3{padding-top:12px;padding-bottom:12px}
+.py-10{padding-top:40px;padding-bottom:40px}
+.p-6{padding:24px}
+.pt-6{padding-top:24px}
+.mt-2{margin-top:8px}
+.mt-6{margin-top:24px}
+.mt-10{margin-top:40px}
+.font-bold{font-weight:700}
+.font-mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.text-sm{font-size:14px}
+.text-\[11px\]{font-size:11px}
+.text-\[13px\]{font-size:13px}
+.text-\[21px\]{font-size:21px}
+.text-\[34px\]{font-size:34px}
+.tracking-wide{letter-spacing:.025em}
+.tracking-\[\.22em\]{letter-spacing:.22em}
+.text-\[\#a5b2c6\]{color:#a5b2c6}
+.text-\[\#e7c486\]{color:#e7c486}
+.text-\[\#f4e6cb\]{color:#f4e6cb}
+.no-underline{text-decoration:none}
+.hover\:text-\[\#e7c486\]:hover{color:#e7c486}
+@media (min-width:640px){.sm\:p-8{padding:32px}}
