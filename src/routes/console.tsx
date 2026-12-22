@@ -255,6 +255,7 @@ function ConsolePage() {
         )}
 
         
+            {chart && (<>
             <section className="panel section" style={{ padding: 20, marginTop: 16 }}>
               <h2 style={{ fontSize: 20 }}>命盘详情</h2>
               <p className="mono">Chart Detail · 与 App 同口径</p>
@@ -310,7 +311,9 @@ function ConsolePage() {
               </section>
             )}
 
-<section className="panel section" id="rules" style={{ padding: 20, marginTop: 16 }}>
+</>)}
+
+        <section className="panel section" id="rules" style={{ padding: 20, marginTop: 16 }}>
           <h2 style={{ fontSize: 20 }}>规则字典</h2>
           <p className="mono">Rule Dictionary</p>
           <p style={{ color: 'var(--muted)' }}>先识别关系，再按流派判定是否生效。外围维度独立，不纳入统计。</p>
