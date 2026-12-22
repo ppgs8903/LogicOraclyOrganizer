@@ -14,7 +14,7 @@ export const Route = createFileRoute('/console')({
 });
 
 const TABS = [
-  ['sec-chart', '命盘详情'], ['sec-reading', '专业解读'],
+  ['sec-intake', '生辰排盘'], ['sec-chart', '命盘详情'], ['sec-reading', '专业解读'],
   ['sec-compat', '双人合盘'], ['sec-trend', '运势趋势'],
 ] as const;
 
