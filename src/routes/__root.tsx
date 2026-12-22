@@ -1,4 +1,4 @@
-import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
+import { HeadContent, Link, Outlet, Scripts, createRootRoute, useLocation } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import '@fontsource/jetbrains-mono/400.css';
 import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
@@ -21,6 +21,8 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const isHome = useLocation({ select: (l) => l.pathname === '/' || l.pathname.endsWith('/LogicOraclyOrganizer/') });
+  if (isHome) return (<RootDocument><Outlet /></RootDocument>);
   return (
     <RootDocument>
       <header className="site-header">
