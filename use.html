@@ -2,14 +2,12 @@
 <title>立即使用｜玄知国学网页版</title><meta name="description" content="玄知国学网页版：选生肖、填生辰、排命盘，全部在浏览器本地计算。">
 <link rel="canonical" href="https://ppgs8903.github.io/LogicOraclyOrganizer/use.html"><meta property="og:type" content="website"><meta property="og:site_name" content="玄知国学"><meta property="og:title" content="立即使用｜玄知国学网页版"><meta property="og:description" content="玄知国学网页版：选生肖、填生辰、排命盘，全部在浏览器本地计算。"><meta property="og:url" content="https://ppgs8903.github.io/LogicOraclyOrganizer/use.html"><meta property="og:image" content="https://ppgs8903.github.io/LogicOraclyOrganizer/assets/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#081120"><link rel="icon" href="assets/zodiac/dragon.webp"><link rel="stylesheet" href="styles.css">
 <style>
-.use-layout{display:block;padding:28px 0 56px}.use-copy{max-width:860px}.steps{grid-template-columns:repeat(4,1fr)}
+.use-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:start;padding:44px 0 64px}.steps{grid-template-columns:1fr 1fr}
 .use-copy h1{font-size:46px}.steps{display:grid;gap:14px;margin-top:28px}
 .step{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 22px}
 .step b{color:var(--gold)}.step p{margin:6px 0 0;color:#cfd8e2;line-height:1.85}
-.phone{margin-top:26px;height:calc(100vh - 90px);min-height:720px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#081120;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.phone iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:1180px){.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.use-layout{grid-template-columns:1fr;padding:0}.use-copy{display:none}.phone{position:static;height:calc(100dvh - 72px);border:none;border-radius:0;box-shadow:none}main.wrap{padding:0}}
+@media(max-width:900px){.use-layout{grid-template-columns:1fr;padding:24px 0 44px}.zodiac-stage{min-height:460px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">玄知国学<small>XUANZHI · 星历</small></a><nav class="links"><a href="console.html">PC 控制台</a><a href="index.html">官网首页</a><a href="privacy.html">隐私</a><a href="support.html">支持</a></nav></div></header>
 <main class="wrap"><div class="use-layout">
@@ -21,7 +19,25 @@
 <div class="step"><b>3 · 看五屏</b><p>底部切换命盘详情、专业解读、双人合盘与运势趋势；协议与清除数据在右上角设置里。</p></div>
 <div class="step"><b>数据与隐私</b><p>资料只存浏览器本地存储，清除浏览器站点数据或在设置里清除档案即可删除。详见<a href="privacy.html">隐私政策</a>。</p></div>
 </div></div>
-<div class="phone"><iframe src="app.html" title="玄知国学网页版" loading="eager"></iframe></div>
-</div></main>
+<div class="zodiac-stage" aria-label="今年生肖舞台">
+<img class="stage-mountains" src="assets/zodiac/mountains.webp" alt="">
+<div class="stage-glow"></div><div class="stage-ring"></div>
+<img class="stage-animal" id="stage-animal" src="assets/zodiac/horse.webp" alt="今年生肖马">
+<img class="stage-cloud" src="assets/zodiac/cloud.webp" alt="">
+<span class="stage-spark" style="left:18%;top:24%"></span>
+<span class="stage-spark" style="left:78%;top:18%;animation-delay:.8s"></span>
+<span class="stage-spark" style="left:86%;top:48%;animation-delay:1.6s"></span>
+<span class="stage-spark" style="left:12%;top:52%;animation-delay:2.2s"></span>
+<div class="stage-caption"><b id="stage-name">丙午 · 马</b><span>今年生肖 · 立春换年</span></div>
+</div>
+<p style="text-align:center;margin-top:22px"><a class="btn primary" href="console.html">进入 PC 控制台排盘</a></p>
+</main>
 <footer><div class="wrap foot"><div><strong style="color:var(--text)">玄知国学</strong><br>内容仅供传统文化参考与自我了解，不构成医疗、法律、投资或人生决策建议。</div><div class="foot-links"><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><a href="support.html">支持与联系</a></div></div></footer>
-</body></html>
+<script>
+(function(){var names=[['rat','鼠','子'],['ox','牛','丑'],['tiger','虎','寅'],['rabbit','兔','卯'],['dragon','龙','辰'],['snake','蛇','巳'],['horse','马','午'],['goat','羊','未'],['monkey','猴','申'],['rooster','鸡','酉'],['dog','狗','戌'],['pig','猪','亥']];
+var stems=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var now=new Date();var y=(now.getMonth()===0||(now.getMonth()===1&&now.getDate()<4))?now.getFullYear()-1:now.getFullYear();
+var cur=names[((y-4)%12+12)%12];var gz=stems[((y-4)%10+10)%10]+cur[2];
+var img=document.getElementById('stage-animal');if(img){img.src='assets/zodiac/'+cur[0]+'.webp';img.alt='今年生肖'+cur[1];}
+var name=document.getElementById('stage-name');if(name)name.textContent=gz+' · '+cur[1];})();
+</script></body></html>
