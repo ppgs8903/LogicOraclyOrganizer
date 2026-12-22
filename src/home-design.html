@@ -295,24 +295,15 @@
     <section id="download" class="flex flex-col gap-gutter-lg pt-gutter-sm">
       <div class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-line pb-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
-          <p class="font-mono text-mono-xs text-gold" data-design-text-token="mono-xs">ALL-PLATFORM ACCESS</p>
-          <h2 class="font-display text-display-lg-mobile text-balance text-gold-heading" data-design-text-token="display-lg-mobile">全平台免费开放，即刻下载体验</h2>
+          <p class="font-mono text-mono-xs text-gold" data-design-text-token="mono-xs">IOS & WEB ACCESS</p>
+          <h2 class="font-display text-display-lg-mobile text-balance text-gold-heading" data-design-text-token="display-lg-mobile">iOS 与网页端免费开放</h2>
           <p class="max-w-lg font-body text-body-md text-pretty text-muted" data-design-text-token="body-md">当前全部核心历算功能均免费开放使用，无需订阅，无广告与弹窗打扰。</p>
         </div>
 
         <!-- Platform Switcher Tabs -->
         <div class="flex flex-wrap items-center gap-gutter-xs rounded-lg border border-line bg-panel p-gutter-xs" role="tablist" aria-label="选择客户端平台">
-          <button type="button" role="tab" aria-selected="true" data-platform-tab="macos" class="min-h-[44px] rounded-md bg-surface-selected px-gutter-md font-label text-label-sm text-gold transition-colors duration-state-change" data-design-text-token="label-sm">
-            macOS
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-platform-tab="windows" class="min-h-[44px] rounded-md px-gutter-md font-label text-label-sm text-muted transition-colors duration-state-change hover:bg-surface hover:text-ink" data-design-text-token="label-sm">
-            Windows
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-platform-tab="ios" class="min-h-[44px] rounded-md px-gutter-md font-label text-label-sm text-muted transition-colors duration-state-change hover:bg-surface hover:text-ink" data-design-text-token="label-sm">
+          <button type="button" role="tab" aria-selected="true" data-platform-tab="ios" class="min-h-[44px] rounded-md bg-surface-selected px-gutter-md font-label text-label-sm text-muted transition-colors duration-state-change hover:bg-surface hover:text-ink" data-design-text-token="label-sm">
             iOS
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-platform-tab="android" class="min-h-[44px] rounded-md px-gutter-md font-label text-label-sm text-muted transition-colors duration-state-change hover:bg-surface hover:text-ink" data-design-text-token="label-sm">
-            Android
           </button>
           <button type="button" role="tab" aria-selected="false" data-platform-tab="web" class="min-h-[44px] rounded-md px-gutter-md font-label text-label-sm text-muted transition-colors duration-state-change hover:bg-surface hover:text-ink" data-design-text-token="label-sm">
             网页端
@@ -541,12 +532,12 @@
           desc: '随身携带的清雅历书，支持八字排盘、大运流年与深色护眼阅读。',
           features: [
             'App Store 免费获取，无内购与广告',
-            '适配灵动岛与桌面每日干支小组件',
-            '支持离线排盘与真太阳时自动定位',
-            'iCloud 与桌面端档案无缝同步'
+            '八字排盘、合盘与大运流年',
+            '离线本地排盘，真太阳时经度校准',
+            '无账号，档案只保存在本机'
           ],
           actionLabel: '前往 App Store 免费获取',
-          meta: '应用大小约 28 MB · 支持 iPhone 与 iPad',
+          meta: '审核通过上架后可下载 · 支持 iPhone 与 iPad',
           feedback: '已为您定位 App Store 官方免费页面。'
         },
         web: {
@@ -556,8 +547,8 @@
           desc: '无需安装任何软件，打开浏览器即可体验完整历法排盘与可视化关系图谱。',
           features: [
             '即开即用，跨系统免安装直接体验',
-            '支持临时访客排盘，不留本地痕迹',
-            '完整支持键盘导航与桌面级快捷键',
+            '排盘在本机浏览器计算，档案只存本机',
+            '宽屏查看星盘、四柱、五行与大运',
             '档案只保存在本机浏览器'
           ],
           actionLabel: '立即开启网页端体验',
