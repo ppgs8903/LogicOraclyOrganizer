@@ -30,10 +30,7 @@ function RootComponent() {
         <nav>
           <Link to="/">首页</Link>
           <a href="/LogicOraclyOrganizer/console.html">PC 控制台</a>
-          <Link to="/daily">今日运势</Link>
-          <Link to="/draw">每日一签</Link>
-          <Link to="/blog">命理博客</Link>
-          <Link to="/faq">常见问题</Link>
+          <a href="/LogicOraclyOrganizer/faq.html">常见问题</a>
           <a href="https://apps.apple.com/app/id6796499456">iOS 下载</a>
         </nav>
       </header>
