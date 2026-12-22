@@ -71,3 +71,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 @media(max-width:960px){.about,.grid3,.workbench{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.grid4,.checks{grid-template-columns:1fr}.pillars{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.dialog-backdrop{position:fixed;inset:0;z-index:80;background:rgba(4,8,16,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.dialog{width:min(640px,100%);padding:24px;max-height:90dvh;overflow:auto}
+.empty-hero{padding:36px 24px 44px;text-align:center;color:var(--muted)}
+.empty-hero h2{font-size:26px;margin:10px 0}
+.zodiac-stage{position:relative;height:300px;max-width:520px;margin:0 auto 8px}
+.stage-mountains{position:absolute;left:0;right:0;bottom:0;width:100%;opacity:.85}
+.stage-ring{position:absolute;left:50%;top:46%;width:240px;height:240px;transform:translate(-50%,-50%);border:1.5px dashed rgba(231,196,134,.5);border-radius:50%;animation:spin 48s linear infinite}
+.stage-animal{position:absolute;left:50%;top:46%;width:185px;transform:translate(-50%,-56%);filter:drop-shadow(0 16px 22px rgba(0,0,0,.5));animation:floaty 5.2s ease-in-out infinite}
+.stage-cloud{position:absolute;left:50%;top:66%;width:235px;transform:translateX(-50%);animation:cloudy 7s ease-in-out infinite alternate}
+@keyframes floaty{0%,100%{transform:translate(-50%,-56%) rotate(-1.2deg)}50%{transform:translate(-50%,-64%) rotate(1.2deg)}}
+@keyframes cloudy{from{transform:translateX(-54%)}to{transform:translateX(-46%)}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
