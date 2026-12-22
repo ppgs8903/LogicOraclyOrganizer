@@ -1,4 +1,20 @@
 import { useMemo, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Button, Input, Label, NativeSelect, Badge, FieldError } from '../components/ui/ui';
+
+const intakeSchema = z.object({
+  name: z.string().max(12, '姓名最多 12 字').optional(),
+  gender: z.enum(['male', 'female']),
+  mode: z.enum(['solar', 'lunar']),
+  date: z.string().min(1, '请填写出生日期').refine((v) => new Date(v) <= new Date(), '出生日期不能在未来'),
+  time: z.string().min(1, '请填写出生时间'),
+  lon: z.coerce.number().min(-180, '经度范围 -180~180').max(180, '经度范围 -180~180'),
+  solar: z.boolean(),
+  date2: z.string().optional(),
+});
+type IntakeValues = z.infer<typeof intakeSchema>;
 import { createFileRoute } from '@tanstack/react-router';
 import { computeChart, type BaziInput, type Chart } from '../lib/bazi';
 import { computeCompat } from '../lib/compat';
@@ -75,42 +91,39 @@ function currentZodiacKey() {
 }
 
 function ConsolePage() {
-  const [form, setForm] = useState({ name: '', gender: 'male', mode: 'solar', date: '', time: '12:00', lon: '116.40', solar: true, date2: '' });
+  const { register, handleSubmit, getValues, formState: { errors } } = useForm<IntakeValues>({ resolver: zodResolver(intakeSchema), defaultValues: { name: '', gender: 'male', mode: 'solar', date: '', time: '12:00', lon: 116.4, solar: true, date2: '' } });
   const [chart, setChart] = useState<Chart | null>(null);
   const [msg, setMsg] = useState('尚未排盘：填写生辰后，下方星盘、四柱、五行与大运将按你的命盘呈现。数据只保存在本机浏览器。');
-  const set = (k: string, v: string | boolean) => setForm((f) => ({ ...f, [k]: v }));
-
-  function readInput(): BaziInput {
-    const d = form.date.split('-').map(Number);
-    const t = (form.time || '12:00').split(':').map(Number);
-    if (d.length < 3 || !d[0]) throw new Error('请先填写出生日期');
-    if (new Date(d[0], d[1] - 1, d[2]) > new Date()) throw new Error('出生日期不能在未来');
+  
+  function readInput(values: IntakeValues): BaziInput {
+    const d = values.date.split('-').map(Number);
+    const t = values.time.split(':').map(Number);
     return {
-      name: form.name.trim() || '命主', gender: form.gender as 'male' | 'female',
-      mode: form.mode as 'solar' | 'lunar', year: d[0], month: d[1], day: d[2],
-      hour: t[0] || 0, minute: t[1] || 0, longitude: parseFloat(form.lon) || 116.4, trueSolar: form.solar,
+      name: values.name?.trim() || '命主', gender: values.gender, mode: values.mode,
+      year: d[0], month: d[1], day: d[2], hour: t[0] || 0, minute: t[1] || 0,
+      longitude: values.lon, trueSolar: values.solar,
     };
   }
-  function go() {
+  const go = handleSubmit((values) => {
     try {
-      const input = readInput();
-      localStorage.setItem('xuanzhi.console.profile', JSON.stringify(form));
+      const input = readInput(values);
+      localStorage.setItem('xuanzhi.console.profile', JSON.stringify(values));
       const c = computeChart(input);
       setChart(c);
       setMsg(`排盘完成：${c.pillars.map((p) => p.gz).join(' ')}（${input.name}）· 地支关系：${relations(c).join('；') || '无明显合冲害'}`);
     } catch (e) { setMsg(e instanceof Error ? e.message : '排盘失败'); }
-  }
-  function compat() {
+  });
+  const compat = handleSubmit((values) => {
     try {
-      const a = computeChart(readInput());
-      const d = form.date2.split('-').map(Number);
+      const a = computeChart(readInput(values));
+      const d = (values.date2 ?? '').split('-').map(Number);
       if (d.length < 3 || !d[0]) throw new Error('请先填写对方生日');
       const b = computeChart({ name: '对方', gender: a.input.gender === 'male' ? 'female' : 'male', mode: 'solar', year: d[0], month: d[1], day: d[2], hour: 12, minute: 0, longitude: a.input.longitude, trueSolar: a.input.trueSolar });
       const r = computeCompat(a, b) as unknown as { score: number; summary?: string; verdict?: string };
       setChart(a);
       setMsg(`合盘参考分 ${Math.round(r.score)} · ${r.summary ?? r.verdict ?? '五行互补与日主关系见详细解读'}`);
     } catch (e) { setMsg(e instanceof Error ? e.message : '合盘失败'); }
-  }
+  });
 
   return (
     <>
@@ -142,18 +155,18 @@ function ConsolePage() {
               <h2 style={{ fontSize: 22 }}>生辰排盘</h2>
               <p className="mono" style={{ margin: '4px 0 18px' }}>Birth Intake · 与 App 同口径 · 本地计算</p>
               <div className="form-grid">
-                <label>姓名<input value={form.name} maxLength={12} placeholder="命主" onChange={(e) => set('name', e.target.value)} /></label>
-                <label>性别<select value={form.gender} onChange={(e) => set('gender', e.target.value)}><option value="male">男</option><option value="female">女</option></select></label>
-                <label>历法<select value={form.mode} onChange={(e) => set('mode', e.target.value)}><option value="solar">公历</option><option value="lunar">农历</option></select></label>
-                <label>出生日期<input type="date" value={form.date} onChange={(e) => set('date', e.target.value)} /></label>
-                <label>时间<input type="time" value={form.time} onChange={(e) => set('time', e.target.value)} /></label>
-                <label>出生地经度<input type="number" step="0.01" value={form.lon} onChange={(e) => set('lon', e.target.value)} /></label>
-                <label>对方生日（合盘）<input type="date" value={form.date2} onChange={(e) => set('date2', e.target.value)} /></label>
-                <label className="check"><input type="checkbox" checked={form.solar} onChange={(e) => set('solar', e.target.checked)} />真太阳时校准</label>
+                <Label>姓名<Input maxLength={12} placeholder="命主" {...register('name')} /><FieldError message={errors.name?.message} /></Label>
+                <Label>性别<NativeSelect {...register('gender')}><option value="male">男</option><option value="female">女</option></NativeSelect></Label>
+                <Label>历法<NativeSelect {...register('mode')}><option value="solar">公历</option><option value="lunar">农历</option></NativeSelect></Label>
+                <Label>出生日期<Input type="date" aria-invalid={!!errors.date} {...register('date')} /><FieldError message={errors.date?.message} /></Label>
+                <Label>时间<Input type="time" {...register('time')} /><FieldError message={errors.time?.message} /></Label>
+                <Label>出生地经度<Input type="number" step="0.01" {...register('lon')} /><FieldError message={errors.lon?.message} /></Label>
+                <Label>对方生日（合盘）<Input type="date" {...register('date2')} /></Label>
+                <Label className="check"><Input type="checkbox" {...register('solar')} />真太阳时校准</Label>
               </div>
               <div className="cta" style={{ marginTop: 18 }}>
-                <button className="btn primary" onClick={go}>排盘</button>
-                <button className="btn" onClick={compat}>双人合盘</button>
+                <Button onClick={go}>排盘</Button>
+                <Button variant="outline" onClick={compat}>双人合盘</Button>
               </div>
               <p style={{ color: 'var(--muted)', margin: '14px 0 0' }} role="status">{msg}</p>
             </div>

@@ -11,12 +11,15 @@
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.2.5",
+    "@hookform/resolvers": "^7.0.25",
     "@tanstack/react-router": "^1.132.0",
     "@tanstack/react-start": "^1.132.0",
     "lunar-typescript": "^1.8.8",
     "lxgw-wenkai-webfont": "^1.7.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.94.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.1.0",
