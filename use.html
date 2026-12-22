@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>立即使用｜玄知国学网页版</title><meta name="description" content="玄知国学网页版：选生肖、填生辰、排命盘，全部在浏览器本地计算。">
+<link rel="icon" href="assets/zodiac/dragon.webp"><link rel="stylesheet" href="styles.css">
+<style>
+.use-layout{display:grid;grid-template-columns:1fr 460px;gap:44px;align-items:start;padding:48px 0 72px}
+.use-copy h1{font-size:46px}.steps{display:grid;gap:14px;margin-top:28px}
+.step{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:20px 22px}
+.step b{color:var(--gold)}.step p{margin:6px 0 0;color:#cfd8e2;line-height:1.85}
+.phone{position:sticky;top:92px;height:min(860px,calc(100vh - 116px));border:1px solid var(--line);border-radius:34px;overflow:hidden;background:#081120;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:900px){.use-layout{grid-template-columns:1fr;padding:0}.use-copy{display:none}.phone{position:static;height:calc(100dvh - 72px);border:none;border-radius:0;box-shadow:none}main.wrap{padding:0}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html">玄知国学<small>XUANZHI · 星历</small></a><nav class="links"><a href="index.html">官网首页</a><a href="privacy.html">隐私</a><a href="support.html">支持</a></nav></div></header>
+<main class="wrap"><div class="use-layout">
+<div class="use-copy"><p class="eyebrow">网页版 · 无需安装</p><h1>三步，排你的命盘</h1>
+<p class="lead">和 App 同一套排盘引擎，全部在你的浏览器本地计算，出生资料不会上传。</p>
+<div class="steps">
+<div class="step"><b>1 · 选生肖</b><p>没填生辰也能先选生肖逛逛；页面上标「示例」的内容不是你的命盘。</p></div>
+<div class="step"><b>2 · 填生辰</b><p>公历、农历或四柱反推；出生地、真太阳时、历史夏令时可校准。不知道时辰时，时柱解读请谨慎看待。</p></div>
+<div class="step"><b>3 · 看五屏</b><p>底部切换命盘详情、专业解读、双人合盘与运势趋势；协议与清除数据在右上角设置里。</p></div>
+<div class="step"><b>数据与隐私</b><p>资料只存浏览器本地存储，清除浏览器站点数据或在设置里清除档案即可删除。详见<a href="privacy.html">隐私政策</a>。</p></div>
+</div></div>
+<div class="phone"><iframe src="app.html" title="玄知国学网页版" loading="eager"></iframe></div>
+</div></main>
+<footer><div class="wrap foot"><div><strong style="color:var(--text)">玄知国学</strong><br>内容仅供传统文化参考与自我了解，不构成医疗、法律、投资或人生决策建议。</div><div class="foot-links"><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><a href="support.html">支持与联系</a></div></div></footer>
+</body></html>
