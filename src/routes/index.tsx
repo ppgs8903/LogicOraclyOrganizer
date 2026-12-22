@@ -16,8 +16,8 @@ const SLIDES = [
 ];
 
 const PLATFORMS = {
-  ios: { label: 'iOS', version: 'v1.0.0 · 2026.12', req: 'iOS 16.0+ / iPadOS 16.0+',
-    title: '玄知国学 · iPhone & iPad 版', desc: '随身携带的清雅历书，支持八字排盘、大运流年与深色护眼阅读。',
+  ios: { label: 'iOS', version: 'v1.0.0 · 2026.12', req: 'iOS 16.0+',
+    title: '玄知国学 · iPhone 版', desc: '随身携带的清雅历书，支持八字排盘、大运流年与深色护眼阅读。',
     features: ['本地计算，不收集数据', '真太阳时经度校准', '大运流年与双人合盘', '无账号、无广告、无追踪'],
     action: '前往 App Store 下载', href: 'https://apps.apple.com/app/id6796499456', meta: '审核通过上架后可下载' },
   web: { label: '网页端', version: 'v1.0.0 · 在线版', req: 'Chrome / Safari / Edge / Firefox',

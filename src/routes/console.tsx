@@ -2,15 +2,7 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Badge } from '../components/ui/badge';
-const NativeSelect = (props: React.SelectHTMLAttributes<HTMLSelectElement>) => (
-  <select {...props} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]" />
-);
-const FieldError = ({ message }: { message?: string }) =>
-  message ? <span role="alert" style={{ color: '#f18e8e', fontSize: 12 }}>{message}</span> : null;
+import { Button, Input, Label, NativeSelect, Badge, FieldError } from '../components/ui/ui';
 
 const intakeSchema = z.object({
   name: z.string().max(12, '姓名最多 12 字').optional(),
