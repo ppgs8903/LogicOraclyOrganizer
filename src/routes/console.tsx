@@ -21,7 +21,14 @@ const TABS = [
 function ConsolePage() {
   const [tab, setTab] = useState<string>('sec-chart');
   const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); const id = setTimeout(() => document.querySelector<HTMLButtonElement>('[data-nav="sec-chart"]')?.click(), 600); return () => clearTimeout(id); }, []);
+  useEffect(() => {
+    // App 的 PageShell 通过 createPortal 挂到 document.body，不在 .pc-console 容器内，
+    // 所以 PC 专属样式必须用 body 上的类来命中。
+    document.body.classList.add('pc-console');
+    setMounted(true);
+    const id = setTimeout(() => document.querySelector<HTMLButtonElement>('[data-nav="sec-chart"]')?.click(), 600);
+    return () => { clearTimeout(id); document.body.classList.remove('pc-console'); };
+  }, []);
   if (!mounted) return <p style={{ padding: 40, color: '#a5b2c6' }}>加载控制台…</p>;
   return (
     <div className="pc-console">
