@@ -10,12 +10,14 @@
  *
  * markup 来源：参考稿 index.html 的 <section id="sec-chart"> 原样转换，不要手改。
  */
-import { cycles, natal } from '@/h5/chart'
+import { cycles, favored, natal, subject } from '@/h5/chart'
 import {
   currentCycle,
+  favoredLine,
   ganClass,
   pillarHiddenText,
   pillarKey,
+  pillarLine,
   pillarPalaceText,
   pillarStars,
   pillarTitle,
@@ -27,13 +29,35 @@ import {
 export function ChartSection() {
   return (
     <section id="sec-chart" hidden className="view-panel flex flex-col gap-gutter-sm">
-            <div className="flex items-end justify-between gap-gutter-sm">
+            <div className="flex items-end justify-between gap-gutter-sm chart-head">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-mono text-mono-sm text-dark-primary tracking-widest" data-design-text-token="mono-sm">YOUR CHART　·　四柱命盘</span>
                 <h2 className="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">命盘详情</h2>
               </div>
-              <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">{qiyunText()}</span>
+              <div className="chart-stats" aria-label="命盘摘要">
+                <div className="chart-stat"><span>日主</span><strong>{subject.dayMaster}</strong></div>
+                <div className="chart-stat"><span>喜用</span><strong>{favored.yong} · {favored.joy}</strong></div>
+                <div className="chart-stat"><span>起运</span><strong>{qiyunText()}</strong></div>
+              </div>
             </div>
+
+            <aside className="chart-side" aria-label="命盘导航">
+              <div className="chart-side-tabs" />
+              <div className="chart-side-summary">
+                <span className="chart-side-label">命盘摘要</span>
+                <div className="chart-side-row"><span>四柱</span><b>{pillarLine()}</b></div>
+                <div className="chart-side-row"><span>喜用</span><b>{favoredLine()}</b></div>
+                <div className="chart-side-row"><span>起运</span><b>{qiyunText()}</b></div>
+              </div>
+              <button
+                type="button"
+                className="chart-side-report"
+                onClick={() => {
+                  document.querySelector<HTMLButtonElement>('[data-nav="sec-reading"]')?.click();
+                  document.getElementById('sec-reading')?.scrollIntoView({ block: 'start' });
+                }}
+              >查看完整命盘报告 →</button>
+            </aside>
 
             {/* 2.1 Interactive Four Pillars Matrix + Inspector */}
             <div data-component-id="card-natal-matrix" data-component-type="card" data-component-variant="outlined" className="rounded bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">

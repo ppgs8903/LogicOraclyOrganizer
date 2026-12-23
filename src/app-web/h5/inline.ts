@@ -367,14 +367,15 @@ export function installInline(): void {
 (function(){
  const section=document.getElementById('sec-chart');
  const heading=section.querySelector(':scope > div:first-child');
- const title=heading.querySelector('h2'),kicker=heading.querySelector('.font-mono'),tag=heading.lastElementChild;
+ const title=heading.querySelector('h2'),kicker=heading.querySelector('.font-mono'),tag=heading.querySelector('.chart-qiyun');
  // 交付版调整：太极星盘整屏（星盘）挪到第一位并改名「守护」，其余三屏顺序不变
  const items=[document.getElementById('cosmic-chart'),section.querySelector('[data-component-id="card-natal-matrix"]'),section.querySelector('[data-component-id="card-wuxing-viz"]'),section.querySelector('[data-component-id="card-dayun-timeline"]')];
- const ids=['sky','natal','elements','fortune'],labels=['守护','四柱','五行喜用','大运流年'];
+ const ids=['sky','natal','elements','fortune'],labels=['守护','四柱','五行喜用','大运流年'],counts=['7宿','4柱','5行','8步'];
  const tabs=document.createElement('div');tabs.className='chart-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','命盘详情页面');
- ids.forEach((id,i)=>{let item=items[i];item.dataset.chartScreen=id;item.id=item.id||'chart-screen-'+id;const button=document.createElement('button');button.type='button';button.textContent=labels[i];button.setAttribute('role','tab');button.setAttribute('aria-controls',item.id);button.setAttribute('aria-selected',String(i===0));button.addEventListener('click',()=>activate(i));tabs.appendChild(button)});
- heading.insertAdjacentElement('afterend',tabs);
- function activate(n){items.forEach((el,i)=>el.hidden=i!==n);[...tabs.children].forEach((el,i)=>{el.setAttribute('aria-selected',String(i===n));el.tabIndex=i===n?0:-1;});title.textContent='命盘详情';kicker.textContent=chartKickerText();tag.style.display=n===1?'':'none';}
+ ids.forEach((id,i)=>{let item=items[i];item.dataset.chartScreen=id;item.id=item.id||'chart-screen-'+id;const button=document.createElement('button');button.type='button';button.innerHTML=`<span>${labels[i]}</span><span class="chart-tab-count">${counts[i]}</span>`;button.setAttribute('role','tab');button.setAttribute('aria-controls',item.id);button.setAttribute('aria-selected',String(i===0));button.addEventListener('click',()=>activate(i));tabs.appendChild(button)});
+ const sideSlot=heading.parentElement?.querySelector('.chart-side-tabs');
+ if(sideSlot)sideSlot.appendChild(tabs);else heading.insertAdjacentElement('afterend',tabs);
+ function activate(n){items.forEach((el,i)=>el.hidden=i!==n);[...tabs.children].forEach((el,i)=>{el.setAttribute('aria-selected',String(i===n));el.tabIndex=i===n?0:-1;});title.textContent='命盘详情';kicker.textContent=chartKickerText();if(tag)tag.style.display=n===1?'':'none';}
  items.forEach((el,i)=>el.hidden=i!==0);
  // 首屏状态要和 activate() 一致（页头那枚印章只在「四柱」显示），否则默认落在「守护」时它会挂着
  activate(0);
