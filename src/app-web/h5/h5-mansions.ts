@@ -1,5 +1,4 @@
 // @ts-nocheck
-import { STAR_BEASTS } from '../generated/star-beasts-assets'
 import { branchElement, elements, favored, natal, subject, yearGz } from './chart'
 
 const beasts = [
@@ -61,10 +60,9 @@ const mansionTile = (beast: typeof beasts[number], name: string, index: number) 
  * 神兽图会整块消失。所以优先取构建期生成的 data URI 映射
  * （web/src/generated/star-beasts-assets.ts，由 scripts/build-web.mjs 产出），没有再回退原路径。
  */
-const beastAsset = (file: string) =>
-  (STAR_BEASTS as Record<string, string>)[file] ?? `${import.meta.env.BASE_URL}star-beasts/${file}`
+const beastAsset = (file: string) => `${import.meta.env.BASE_URL}star-beasts/${file}`
 
-const artwork = (beast: typeof beasts[number]) => `<span class="h5-mansion-art" aria-hidden="true"><span>${beast.name}</span><img src="${beastAsset(`${beast.art}.webp`)}" alt="" width="326" height="234"></span>`
+const artwork = (beast: typeof beasts[number]) => `<span class="h5-mansion-art" aria-hidden="true"><span>${beast.name}</span><img src="${beastAsset(`${beast.art}.webp`)}" alt="" width="326" height="234" loading="lazy" decoding="async"></span>`
 
 /**
  * 四象各自的七星组合形象（每象七颗星连成该象轮廓）：

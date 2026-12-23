@@ -1,8 +1,5 @@
 import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
-import '@fontsource/jetbrains-mono/400.css';
-import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
-import 'lxgw-wenkai-webfont/lxgwwenkai-bold.css';
 import '../design.css';
 
 export const Route = createRootRoute({
@@ -15,7 +12,7 @@ export const Route = createRootRoute({
       { property: 'og:title', content: '玄知国学' },
       { property: 'og:image', content: 'https://ppgs8903.github.io/LogicOraclyOrganizer/assets/og-cover.jpg' },
     ],
-    links: [{ rel: 'icon', href: '/LogicOraclyOrganizer/assets/icon.png' }],
+    links: [{ rel: 'icon', href: '/LogicOraclyOrganizer/favicon.png' }],
   }),
   component: RootComponent,
 });

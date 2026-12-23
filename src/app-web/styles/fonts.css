@@ -1,62 +1,13 @@
 /**
- * @file web/src/styles/fonts.css — 自托管字体（对齐参考稿 app-fonts.css 实际请求的字体）
+ * @file web/src/styles/fonts.css — 字体加载策略（性能优先）
  * @module web/styles
- * @why 参考稿 src/app-fonts.css 通过 Google Fonts 拉三种字体：
- *        · LXGW WenKai TC 400/700 —— 正文（--app-font-copy）与标题（--app-font-display）
- *        · Noto Sans SC 400/500/600/700 —— 界面字体（--app-font-interface）
- *        · JetBrains Mono 400/500 —— 等宽（font-mono）
- *      生产 WebView 不联网，所以这里自托管子集化版本，字体族名与参考稿完全一致。
- *
- *      注意两点，都踩过坑：
- *      1. 不要自托管参考稿**没请求**的字体（比如 Noto Serif SC、ZCOOL XiaoWei）。
- *         多托管会让浏览器选到和参考稿不同的字，字宽一改，全页换行与居中就偏。
- *      2. LXGW 只请求了 400 / 700，这里就写死两个字重，不要写可变区间，
- *         否则中间字重会拿到插值字形。
- *
+ * @why 之前自托管 LXGW WenKai TC 400/700 + Noto Sans SC + JetBrains Mono 共约 1.1MB，
+ *      首屏要下 4 个 woff2（中文正文会触发多字重），明显拖慢首屏。
+ *      现在不再声明 @font-face，统一走 CSS 里已有的系统字体回退链：
+ *        · LXGW WenKai TC → Songti SC / SimSun / serif（标题、命书正文）
+ *        · Noto Sans SC   → PingFang SC / Microsoft YaHei / system-ui（界面正文）
+ *        · JetBrains Mono → ui-monospace / Menlo / monospace（数字与代码）
+ *      字体族名保持不变，所以各组件样式不用改；只是不再下载字体文件。
  * @deps 无
  * @used-by web/src/styles/app-fonts.css
- *
- * 重新生成子集（新增文案出现新汉字时重跑；charset 由「web/src 全部源码 + 参考稿 index.html
- * 与 src 全部字符」的并集生成，步骤见 docs/task/h5-port.md「同步参考稿」一节）：
- *   cd ~/.hermes/cache/scratch/fonts
- *   pyftsubset LXGW400.ttf      --text-file=charset.txt --flavor=woff2 --layout-features='*' --no-hinting --desubroutinize --output-file=<repo>/web/src/styles/fonts/lxgw-wenkai-tc-400.woff2
- *   pyftsubset LXGW700.ttf      --text-file=charset.txt --flavor=woff2 --layout-features='*' --no-hinting --desubroutinize --output-file=<repo>/web/src/styles/fonts/lxgw-wenkai-tc-700.woff2
- *   pyftsubset NotoSansSC.ttf   --text-file=charset.txt --flavor=woff2 --layout-features='*' --no-hinting --output-file=<repo>/web/src/styles/fonts/noto-sans-sc.woff2
- *   pyftsubset JetBrainsMono.ttf --text-file=charset.txt --flavor=woff2 --layout-features='*' --no-hinting --output-file=<repo>/web/src/styles/fonts/jetbrains-mono.woff2
  */
-
-/* 正文 / 标题：LXGW WenKai TC 静态 400（参考稿只请求 400 与 700） */
-@font-face {
-  font-family: 'LXGW WenKai TC';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./fonts/lxgw-wenkai-tc-400.woff2') format('woff2');
-}
-
-/* 正文 / 标题：LXGW WenKai TC 静态 700 */
-@font-face {
-  font-family: 'LXGW WenKai TC';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('./fonts/lxgw-wenkai-tc-700.woff2') format('woff2');
-}
-
-/* 界面字体：Noto Sans SC 可变字重 100–900，覆盖参考稿请求的 400/500/600/700 */
-@font-face {
-  font-family: 'Noto Sans SC';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('./fonts/noto-sans-sc.woff2') format('woff2-variations');
-}
-
-/* 等宽字体：JetBrains Mono 可变字重 100–800，覆盖参考稿请求的 400/500 */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url('./fonts/jetbrains-mono.woff2') format('woff2-variations');
-}

@@ -14,10 +14,7 @@ import { bridge } from '@/bridge';
 import { withBridgeDelivery } from '@/lib/log';
 import { useAppStore } from '@/stores/app';
 import '@/styles/app.css';
-// 参考稿预编译的 Tailwind v3 工具类（视觉真值：圆角 6px、token 自带字重/字距、任意值工具类）。
-// 必须排在 app.css（tailwind v4 生成物）之后、h5.css 之前，和参考稿里的叠加顺序一致。
-import '@/styles/h5-utilities.css';
-// 参考稿（H5）的全部自定义样式：必须排在最后，才能覆盖工具类。
+// 参考稿（H5）的全部自定义样式（已包含 h5-utilities 的全部工具类）：必须排在最后，才能覆盖工具类。
 import '@/styles/h5.css';
 // 运势/趋势板块：配色回退到老版本（深石墨 + 金），字号仍用新版。必须最后加载。
 import '@/styles/h5-trend-legacy-colors.css';
