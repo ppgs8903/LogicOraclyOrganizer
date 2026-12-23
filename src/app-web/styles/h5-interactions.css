@@ -288,11 +288,11 @@ body .pc-console nav.h5-star-nav[aria-label="H5 底部导航"]{display:none!impo
   .pc-console #h5-full-report > #h5-read-fortune,
   .pc-console #h5-full-report > #analysis-options{grid-column:2 / -1;grid-row:2;min-width:0}
   /* 专业解读：压低 hero 高度、大运流年两列，整页更紧凑 */
-  .pc-console .h5-read-hero{padding:14px 22px!important;min-height:0!important;position:relative;overflow:hidden}
+  .pc-console .h5-read-hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;column-gap:24px;padding:16px 22px!important;min-height:0!important;position:relative;overflow:hidden}
   .pc-console .h5-read-hero h3{font-size:30px!important;line-height:1.15;margin:2px 0!important}
-  .pc-console .h5-read-hero .h5-chart-seal{width:220px!important;height:220px!important;opacity:.22!important;inset-inline-end:-70px!important;top:-50px!important}
-  .pc-console .h5-read-stamps{gap:10px}
-  .pc-console .h5-read-stamps div{background:#101a26;border:1px solid #2b3d50!important;border-radius:8px;padding:6px 8px}
+  .pc-console .h5-read-hero .h5-chart-seal{width:200px!important;height:200px!important;opacity:.18!important;inset-inline-end:-70px!important;top:-60px!important}
+  .pc-console .h5-read-stamps{grid-column:2!important;display:flex!important;gap:8px!important;border-top:0!important;padding-top:0!important;width:auto!important}
+  .pc-console .h5-read-stamps div{width:clamp(92px,9vw,118px);background:#101a26;border:1px solid #2b3d50!important;border-radius:8px;padding:8px 10px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
   .pc-console .h5-read-jump a{cursor:pointer}
   .pc-console #h5-read-fortune .h5-report-phases{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
   .pc-console #h5-read-fortune .h5-report-phases > li{padding:2px 0 6px!important;line-height:1.55}
