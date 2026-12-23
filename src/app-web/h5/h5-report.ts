@@ -1,12 +1,14 @@
 // @ts-nocheck
-import { cycles, favored, natal, subject } from './chart'
+import { cycles, energy, favored, natal, subject } from './chart'
 import {
   chartKickerText,
+  favoredLine,
   favoredSentence,
   luckNote,
   patternName,
   patternVerdict,
   pillarNote,
+  qiyunText,
 } from './facts'
 import { elementCards } from './h5-energy'
 
@@ -122,7 +124,19 @@ export function installReport(links: HTMLElement[]) {
     stamps.append(stamp)
   })
   hero.append(lead, chartSeal('report'), stamps)
-  report.append(hero)
+  const readSummary = el('div', undefined, 'h5-read-summary')
+  const topEnergy = [...energy].sort((a, b) => b.value - a.value)[0] ?? energy[0]
+  ;[
+    ['日主', subject.dayMaster],
+    ['喜用', favoredLine()],
+    ['起运', qiyunText()],
+    ['五行最旺', `${topEnergy.name} ${topEnergy.value}%`],
+  ].forEach(([label, value]) => {
+    const cell = el('div')
+    cell.append(el('span', label), el('strong', value))
+    readSummary.append(cell)
+  })
+  report.append(hero, readSummary)
 
   const pattern = subsection('01', '四柱格局')
   const verdict = el('p')

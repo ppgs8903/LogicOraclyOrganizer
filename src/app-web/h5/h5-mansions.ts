@@ -231,7 +231,11 @@ export function installMansions(root: HTMLElement, wheel: SVGSVGElement) {
     dotsRoot.append(dot)
     return dot
   }))
-  let active = 0, mansion = -1, overview = false
+  let active = beasts.reduce((best, beast, i) => {
+    const hits = natal.filter(pillar => beast.branches.includes(pillar.gz[1])).length
+    return hits > best.hits ? { i, hits } : best
+  }, { i: 0, hits: -1 }).i
+  let mansion = -1, overview = false
   function render() {
     all.setAttribute('aria-pressed', String(overview))
     cards.forEach((button, g) => button.setAttribute('aria-pressed', String(!overview && g === active)))
