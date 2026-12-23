@@ -1,5 +1,6 @@
-import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
+import { HeadContent, Outlet, Scripts, createRootRoute, useLocation } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { ConsoleRoute } from '../components/console-page';
 import '../design.css';
 
 export const Route = createRootRoute({
@@ -18,9 +19,11 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const isConsole = pathname.includes('/console');
   return (
     <RootDocument>
-      <Outlet />
+      {isConsole ? <ConsoleRoute /> : <Outlet />}
     </RootDocument>
   );
 }

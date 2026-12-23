@@ -11,6 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConsoleRouteImport } from './routes/console'
+import { Route as ConsoleChartRouteImport } from './routes/console_.chart'
+import { Route as ConsoleCompatRouteImport } from './routes/console_.compat'
+import { Route as ConsoleIntakeRouteImport } from './routes/console_.intake'
+import { Route as ConsoleReadingRouteImport } from './routes/console_.reading'
+import { Route as ConsoleTrendRouteImport } from './routes/console_.trend'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +27,98 @@ const ConsoleRoute = ConsoleRouteImport.update({
   path: '/console',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsoleChartRoute = ConsoleChartRouteImport.update({
+  id: '/console_/chart',
+  path: '/console/chart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsoleCompatRoute = ConsoleCompatRouteImport.update({
+  id: '/console_/compat',
+  path: '/console/compat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsoleIntakeRoute = ConsoleIntakeRouteImport.update({
+  id: '/console_/intake',
+  path: '/console/intake',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsoleReadingRoute = ConsoleReadingRouteImport.update({
+  id: '/console_/reading',
+  path: '/console/reading',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsoleTrendRoute = ConsoleTrendRouteImport.update({
+  id: '/console_/trend',
+  path: '/console/trend',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/console': typeof ConsoleRoute
+  '/console/chart': typeof ConsoleChartRoute
+  '/console/compat': typeof ConsoleCompatRoute
+  '/console/intake': typeof ConsoleIntakeRoute
+  '/console/reading': typeof ConsoleReadingRoute
+  '/console/trend': typeof ConsoleTrendRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/console': typeof ConsoleRoute
+  '/console/chart': typeof ConsoleChartRoute
+  '/console/compat': typeof ConsoleCompatRoute
+  '/console/intake': typeof ConsoleIntakeRoute
+  '/console/reading': typeof ConsoleReadingRoute
+  '/console/trend': typeof ConsoleTrendRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/console': typeof ConsoleRoute
+  '/console_/chart': typeof ConsoleChartRoute
+  '/console_/compat': typeof ConsoleCompatRoute
+  '/console_/intake': typeof ConsoleIntakeRoute
+  '/console_/reading': typeof ConsoleReadingRoute
+  '/console_/trend': typeof ConsoleTrendRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/console'
+  fullPaths:
+    | '/'
+    | '/console'
+    | '/console/chart'
+    | '/console/compat'
+    | '/console/intake'
+    | '/console/reading'
+    | '/console/trend'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/console'
-  id: '__root__' | '/' | '/console'
+  to:
+    | '/'
+    | '/console'
+    | '/console/chart'
+    | '/console/compat'
+    | '/console/intake'
+    | '/console/reading'
+    | '/console/trend'
+  id:
+    | '__root__'
+    | '/'
+    | '/console'
+    | '/console_/chart'
+    | '/console_/compat'
+    | '/console_/intake'
+    | '/console_/reading'
+    | '/console_/trend'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConsoleRoute: typeof ConsoleRoute
+  ConsoleChartRoute: typeof ConsoleChartRoute
+  ConsoleCompatRoute: typeof ConsoleCompatRoute
+  ConsoleIntakeRoute: typeof ConsoleIntakeRoute
+  ConsoleReadingRoute: typeof ConsoleReadingRoute
+  ConsoleTrendRoute: typeof ConsoleTrendRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +137,52 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConsoleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/console_/chart': {
+      id: '/console_/chart'
+      path: '/console/chart'
+      fullPath: '/console/chart'
+      preLoaderRoute: typeof ConsoleChartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/console_/compat': {
+      id: '/console_/compat'
+      path: '/console/compat'
+      fullPath: '/console/compat'
+      preLoaderRoute: typeof ConsoleCompatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/console_/intake': {
+      id: '/console_/intake'
+      path: '/console/intake'
+      fullPath: '/console/intake'
+      preLoaderRoute: typeof ConsoleIntakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/console_/reading': {
+      id: '/console_/reading'
+      path: '/console/reading'
+      fullPath: '/console/reading'
+      preLoaderRoute: typeof ConsoleReadingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/console_/trend': {
+      id: '/console_/trend'
+      path: '/console/trend'
+      fullPath: '/console/trend'
+      preLoaderRoute: typeof ConsoleTrendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConsoleRoute: ConsoleRoute,
+  ConsoleChartRoute: ConsoleChartRoute,
+  ConsoleCompatRoute: ConsoleCompatRoute,
+  ConsoleIntakeRoute: ConsoleIntakeRoute,
+  ConsoleReadingRoute: ConsoleReadingRoute,
+  ConsoleTrendRoute: ConsoleTrendRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

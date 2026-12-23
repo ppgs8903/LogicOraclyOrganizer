@@ -142,18 +142,24 @@ export function App() {
     // 导航：棘轮震动 + hash 历史 + 每屏滚动恢复
     const scrollBySection = new Map<string, number>();
     let currentSection = 'sec-intake';
+    const isPcConsole = window.location.pathname.includes('/console');
+    const pathForSection = (id: string) => `${import.meta.env.BASE_URL}console/${id.replace('sec-', '')}`;
     const onNavClick = (e: Event) => {
       const link = (e.target as HTMLElement).closest<HTMLElement>('.nav-link');
       if (!link?.dataset.nav) return;
       scrollBySection.set(currentSection, window.scrollY);
       currentSection = link.dataset.nav;
       void bridge.send('HAPTIC', { style: 'light' }).catch(() => undefined);
-      try { window.history.pushState({ section: currentSection }, '', `#${currentSection}`); } catch { /* WebView 忽略 */ }
+      try {
+        window.history.pushState({ section: currentSection }, '', isPcConsole ? pathForSection(currentSection) : `#${currentSection}`);
+      } catch { /* WebView 忽略 */ }
       const restore = scrollBySection.get(currentSection) ?? 0;
       window.setTimeout(() => window.scrollTo({ top: restore }), 60);
     };
     const onPop = () => {
-      const id = window.location.hash.replace('#', '');
+      const id = isPcConsole
+        ? `sec-${window.location.pathname.split('/').filter(Boolean).pop() ?? ''}`
+        : window.location.hash.replace('#', '');
       const link = document.querySelector<HTMLElement>(`.nav-link[data-nav="${id}"]`);
       if (link && id !== currentSection) link.click();
     };

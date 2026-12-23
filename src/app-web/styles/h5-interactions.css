@@ -282,16 +282,18 @@ body .pc-console nav.h5-star-nav[aria-label="H5 底部导航"]{display:none!impo
     width:100%;position:sticky;top:88px;align-self:start;
   }
   .pc-console #h5-full-report > .h5-read-jump a{display:flex;align-items:center;justify-content:flex-start;min-height:42px;padding:0 14px;min-width:0}
-  .pc-console #h5-full-report > #h5-read-pattern{grid-column:2;grid-row:2}
-  .pc-console #h5-full-report > #h5-read-favor{grid-column:3;grid-row:2}
-  .pc-console #h5-full-report > #h5-read-topics{grid-column:2;grid-row:3}
-  .pc-console #h5-full-report > #h5-read-fortune{grid-column:3;grid-row:3}
-  .pc-console #h5-full-report > #analysis-options{grid-column:2 / -1;grid-row:4}
+  .pc-console #h5-full-report > #h5-read-pattern,
+  .pc-console #h5-full-report > #h5-read-favor,
+  .pc-console #h5-full-report > #h5-read-topics,
+  .pc-console #h5-full-report > #h5-read-fortune,
+  .pc-console #h5-full-report > #analysis-options{grid-column:2 / -1;grid-row:2;min-width:0}
   /* 专业解读：压低 hero 高度、大运流年两列，整页更紧凑 */
-  .pc-console .h5-read-hero{padding:14px 22px!important;min-height:0!important}
+  .pc-console .h5-read-hero{padding:14px 22px!important;min-height:0!important;position:relative;overflow:hidden}
   .pc-console .h5-read-hero h3{font-size:30px!important;line-height:1.15;margin:2px 0!important}
-  .pc-console .h5-read-hero .h5-chart-seal{width:340px!important;height:340px!important;opacity:.55}
-  .pc-console .h5-read-stamps{gap:8px}
+  .pc-console .h5-read-hero .h5-chart-seal{width:220px!important;height:220px!important;opacity:.22!important;inset-inline-end:-70px!important;top:-50px!important}
+  .pc-console .h5-read-stamps{gap:10px}
+  .pc-console .h5-read-stamps div{background:#101a26;border:1px solid #2b3d50!important;border-radius:8px;padding:6px 8px}
+  .pc-console .h5-read-jump a{cursor:pointer}
   .pc-console #h5-read-fortune .h5-report-phases{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
   .pc-console #h5-read-fortune .h5-report-phases > li{padding:2px 0 6px!important;line-height:1.55}
   .pc-console #h5-read-pattern .h5-report-pillars{gap:8px}

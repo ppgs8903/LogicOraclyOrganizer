@@ -399,7 +399,12 @@ export function installInline(): void {
  menu.addEventListener('click',()=>{const open=document.body.classList.toggle('show-five-tabs');menu.setAttribute('aria-expanded',String(open));});
  function sync(){document.body.classList.remove('focus-five','show-five-tabs');menu.setAttribute('aria-expanded','false');}
  document.addEventListener('click',e=>{if(e.target.closest('.chart-tabs button')){document.body.classList.remove('show-five-tabs');menu.setAttribute('aria-expanded','false');}if(e.target.closest('.chart-tabs button, .nav-link'))sync();});
- document.querySelector('[data-nav="sec-chart"]').click();section.querySelector('.chart-tabs button:nth-child(3)').click();sync();
+ const isPc=document.body.classList.contains('pc-console');
+ const seg=location.pathname.split('/').filter(Boolean).pop();
+ const navId=isPc&&['intake','chart','reading','compat','trend'].includes(seg??'')?`sec-${seg}`:(isPc?'sec-chart':'sec-intake');
+ document.querySelector(`[data-nav="${navId}"]`).click();
+ if(navId==='sec-chart')section.querySelector('.chart-tabs button:nth-child(3)').click();
+ sync();
 })();
 
 

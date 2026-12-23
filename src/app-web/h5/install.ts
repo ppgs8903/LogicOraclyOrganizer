@@ -160,7 +160,9 @@ document
     if (!select.id) return
     enhanceSelect(select)
   })
-document.querySelector<HTMLButtonElement>(`[data-nav="${document.body.classList.contains('pc-console') ? 'sec-chart' : 'sec-intake'}"]`)!.click()
+const seg = window.location.pathname.split('/').filter(Boolean).pop()
+const pcTab = ['intake', 'chart', 'reading', 'compat', 'trend'].includes(seg ?? '') ? `sec-${seg}` : 'sec-chart'
+document.querySelector<HTMLButtonElement>(`[data-nav="${document.body.classList.contains('pc-console') ? pcTab : 'sec-intake'}"]`)!.click()
 navTabs[0].closest('nav')!.classList.add('is-ready')
 
 }

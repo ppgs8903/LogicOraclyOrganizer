@@ -171,20 +171,27 @@ export function installReport(links: HTMLElement[]) {
   fortune.append(list)
   const jump = el('nav', undefined, 'h5-read-jump')
   jump.setAttribute('aria-label', '命格详批目录')
+  jump.setAttribute('role', 'tablist')
   const stops: { section: HTMLElement; link: HTMLAnchorElement }[] = []
   const setCurrent = (active: HTMLAnchorElement) => stops.forEach(({ link }) => {
     if (link === active) link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
+    link.setAttribute('aria-selected', String(link === active))
   })
   const addJump = (label: string, section: HTMLElement, focus: HTMLElement) => {
     focus.tabIndex = -1
     const link = el('a', label)
-    link.href = `#${section.id}`
+    link.setAttribute('role', 'tab')
+    link.tabIndex = 0
     link.addEventListener('click', e => {
       e.preventDefault()
-      section.scrollIntoView({ block: 'start', behavior: 'instant' })
-      focus.focus({ preventScroll: true })
+      stops.forEach(({ section: target, link: targetLink }) => {
+        target.hidden = targetLink !== link
+      })
+      section.hidden = false
       setCurrent(link)
+      report.scrollIntoView({ block: 'start', behavior: 'instant' })
+      focus.focus({ preventScroll: true })
     })
     stops.push({ section, link })
     jump.append(link)
@@ -214,14 +221,12 @@ export function installReport(links: HTMLElement[]) {
   const analysis = addVeil(report, 'analysis', '顺势而为与日常调整', '专题建言、日常取舍和行动清单。', legacy)
   addJump('建议', analysis.parentElement!, analysis.parentElement!)
   analysis.append(el('p', '把命理当作参考：为重要决定列出两种备选方案，事前约定止损条件，事后复盘。以可控行动改善处境，不把方位、色系当作结果保证。'))
+  stops.forEach(({ section, link }, i) => {
+    section.hidden = i !== 0
+    link.setAttribute('aria-selected', String(i === 0))
+    link.tabIndex = i === 0 ? 0 : -1
+  })
   setCurrent(stops[0].link)
-  window.addEventListener('scroll', () => {
-    if (reading.hidden) return
-    const active = stops.filter(({ section }) => section.getBoundingClientRect().top <= 88).at(-1)
-    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-    setCurrent((atEnd ? stops.at(-1) : active)?.link ?? stops[0].link)
-  }, { passive: true })
-
 }
 
 export function installRelationshipReport(compat: HTMLElement, conBody: HTMLElement, trend: HTMLElement, id: string) {

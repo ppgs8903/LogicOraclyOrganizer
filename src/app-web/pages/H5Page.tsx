@@ -91,12 +91,14 @@ export function H5Page() {
       const el = document.getElementById(id);
       return el ? !el.hasAttribute('hidden') && getComputedStyle(el).display !== 'none' : false;
     });
-    if (!anyVisible) document.querySelector<HTMLElement>(`[data-nav="${document.body.classList.contains('pc-console') ? 'sec-chart' : 'sec-intake'}"]`)?.click();
+    const seg = window.location.pathname.split('/').filter(Boolean).pop();
+    const pcTab = ['intake', 'chart', 'reading', 'compat', 'trend'].includes(seg ?? '') ? `sec-${seg}` : 'sec-chart';
+    if (!anyVisible) document.querySelector<HTMLElement>(`[data-nav="${document.body.classList.contains('pc-console') ? pcTab : 'sec-intake'}"]`)?.click();
     // 刚点过「开始排盘」：这次重载后落到命盘详情屏；普通打开仍停在生辰排盘
     try {
       if (window.sessionStorage.getItem('xuanzhi:land-after-reload') === '1') {
         window.sessionStorage.removeItem('xuanzhi:land-after-reload');
-        document.querySelector<HTMLElement>('[data-nav="sec-chart"]')?.click();
+        document.querySelector<HTMLElement>(`[data-nav="${document.body.classList.contains('pc-console') ? pcTab : 'sec-chart'}"]`)?.click();
         requestAnimationFrame(() => document.documentElement.classList.remove('h5-landing-pending'));
       } else {
         document.documentElement.classList.remove('h5-landing-pending');
