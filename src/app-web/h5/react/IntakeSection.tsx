@@ -107,7 +107,10 @@ export function IntakeSection() {
   const [ziRule, setZiRule] = useState<'late' | 'early'>(stored.ziRule === 'early' ? 'early' : 'late');
   const [trueSolar, setTrueSolar] = useState(true);
   const [deductDst, setDeductDst] = useState(stored.deductDst !== false);
-  const [calOpen, setCalOpen] = useState(false);
+  // PC 控制台默认展开出生时刻校准，表单不被折叠藏起来
+  const [calOpen, setCalOpen] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth >= 1024 && document.body.classList.contains('pc-console'),
+  );
   const [formError, setFormError] = useState('');
   const [dateTouched, setDateTouched] = useState(hasEntered());
   /** 四柱干支：默认由当前选择的日期/时刻自动排出；手动改字则作为反推输入 */

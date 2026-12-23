@@ -160,7 +160,7 @@ document
     if (!select.id) return
     enhanceSelect(select)
   })
-document.querySelector<HTMLButtonElement>('[data-nav="sec-intake"]')!.click()
+document.querySelector<HTMLButtonElement>(`[data-nav="${document.body.classList.contains('pc-console') ? 'sec-chart' : 'sec-intake'}"]`)!.click()
 navTabs[0].closest('nav')!.classList.add('is-ready')
 
 }

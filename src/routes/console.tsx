@@ -13,11 +13,6 @@ export const Route = createFileRoute('/console')({
   component: ConsolePage,
 });
 
-const TABS = [
-  ['sec-intake', '生辰排盘'], ['sec-chart', '命盘详情'], ['sec-reading', '专业解读'],
-  ['sec-compat', '双人合盘'], ['sec-trend', '运势趋势'],
-] as const;
-
 function ConsoleLoading() {
   return (
     <div className="pc-loading" role="status" aria-live="polite">
@@ -29,7 +24,6 @@ function ConsoleLoading() {
 }
 
 function ConsolePage() {
-  const [tab, setTab] = useState<string>('sec-chart');
   const [mounted, setMounted] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -64,15 +58,6 @@ function ConsolePage() {
   if (!mounted) return <ConsoleLoading />;
   return (
     <div className="pc-console">
-      <div className="pc-tabs" role="tablist" aria-label="PC 控制台">
-        {TABS.map(([id, label]) => (
-          <button key={id} role="tab" aria-selected={tab === id} onClick={() => {
-            setTab(id);
-            document.querySelector<HTMLButtonElement>(`[data-nav="${id}"]`)?.click();
-          }}>{label}</button>
-        ))}
-        <a className="pc-tab-link" role="tab" aria-selected={false} href="/LogicOraclyOrganizer/">官网</a>
-      </div>
       <Suspense fallback={<ConsoleLoading />}>
         <App />
       </Suspense>

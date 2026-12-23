@@ -91,7 +91,7 @@ export function H5Page() {
       const el = document.getElementById(id);
       return el ? !el.hasAttribute('hidden') && getComputedStyle(el).display !== 'none' : false;
     });
-    if (!anyVisible) document.querySelector<HTMLElement>('[data-nav="sec-intake"]')?.click();
+    if (!anyVisible) document.querySelector<HTMLElement>(`[data-nav="${document.body.classList.contains('pc-console') ? 'sec-chart' : 'sec-intake'}"]`)?.click();
     // 刚点过「开始排盘」：这次重载后落到命盘详情屏；普通打开仍停在生辰排盘
     try {
       if (window.sessionStorage.getItem('xuanzhi:land-after-reload') === '1') {
