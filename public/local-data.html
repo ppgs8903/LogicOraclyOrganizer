@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN" class="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本机数据｜玄知国学</title><meta name="description" content="玄知国学的本机数据说明与清除本机档案。">
+<link rel="canonical" href="https://ppgs8903.github.io/LogicOraclyOrganizer/local-data.html">
+<link rel="icon" href="/LogicOraclyOrganizer/assets/icon.png">
+<link rel="stylesheet" href="/LogicOraclyOrganizer/assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{background:#0a111d;color:#e3e8f1;font-family:"Noto Sans SC",sans-serif}
+.font-display{font-family:"LXGW WenKai TC",serif}
+.panel{background:#0e1827;border:1px solid #273449;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.14)}
+h2{font-family:"LXGW WenKai TC",serif;color:#f4e6cb;font-size:20px;margin:28px 0 10px}
+p,li{color:#a5b2c6;line-height:1.85;font-size:15px}
+a{color:#e7c486} strong{color:#e3e8f1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:10px;border:1px solid #b5564f;background:#2a1618;color:#f3c9c4;font-size:15px;cursor:pointer}
+.btn.ok{border-color:#e7c486;background:#e7c486;color:#18130a;font-weight:600}
+.hint{min-height:22px;font-size:14px;color:#e7c486}
+</style></head><body>
+<header class="sticky top-0 z-50 border-b border-[#273449] bg-[#0b1321f5] backdrop-blur-md">
+<div class="mx-auto flex max-w-[1100px] items-center justify-between px-5 py-3">
+<a href="/LogicOraclyOrganizer/" class="font-display text-[21px] font-bold tracking-wide text-[#f4e6cb] no-underline">玄知 / 国学</a>
+<nav class="flex gap-5 text-sm text-[#a5b2c6]">
+<a class="no-underline hover:text-[#e7c486]" href="/LogicOraclyOrganizer/console.html">PC 控制台</a>
+<a class="no-underline hover:text-[#e7c486]" href="/LogicOraclyOrganizer/faq.html">常见问题</a>
+<a class="no-underline hover:text-[#e7c486]" href="/LogicOraclyOrganizer/privacy.html">隐私政策</a>
+<a class="no-underline hover:text-[#e7c486]" href="/LogicOraclyOrganizer/terms.html">服务条款</a>
+<a class="no-underline hover:text-[#e7c486]" href="/LogicOraclyOrganizer/support.html">支持</a>
+</nav></div></header>
+<main class="mx-auto max-w-[860px] px-5 py-10">
+<p class="font-mono text-[11px] tracking-[.22em] text-[#e7c486]">LOCAL DATA</p>
+<h1 class="font-display mt-2 text-[34px] font-bold tracking-wide text-[#f4e6cb]">本机数据</h1>
+<div class="panel mt-6 p-6 sm:p-8">
+<p>你填写的姓名、出生日期时间、出生地经度、性别与生肖选择，只保存在当前浏览器 / 设备的本地存储中，用于排盘计算，不上传服务器、不联网发送、不收集、不共享，也没有账号体系。</p>
+<h2>清除本机档案</h2>
+<p>清除后，本机保存的生辰档案与生肖选择会被删除，页面回到未填写状态。此操作不可撤销。</p>
+<p><button id="clear-btn" class="btn" type="button">确认清除本机档案</button></p>
+<p class="hint" id="clear-hint" role="status"></p>
+</div>
+<footer class="mt-10 flex flex-wrap justify-between gap-4 border-t border-[#273449] pt-6 text-[13px] text-[#a5b2c6]">
+<span>玄知 / 国学 · 内容仅供传统文化参考</span>
+<span class="flex gap-4"><a href="/LogicOraclyOrganizer/privacy.html">隐私政策</a><a href="/LogicOraclyOrganizer/terms.html">服务条款</a><a href="/LogicOraclyOrganizer/support.html">支持与联系</a></span>
+</footer></main>
+<script>
+document.getElementById('clear-btn').addEventListener('click', function () {
+  try {
+    localStorage.removeItem('xuanzhi.profile.v1');
+    localStorage.removeItem('xuanzhi.zodiac.v1');
+    sessionStorage.removeItem('xuanzhi:land-after-reload');
+  } catch (e) {}
+  var hint = document.getElementById('clear-hint');
+  hint.textContent = '本机档案已清除。';
+  this.disabled = true;
+});
+</script>
+</body></html>

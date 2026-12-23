@@ -139,9 +139,15 @@ h2{position:relative}
 .pc-tabs{display:flex;gap:8px;justify-content:center;padding:14px 16px;background:rgba(10,17,29,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 /* App 的 PageShell 通过 portal 挂到 body，不在 .pc-console 容器内：
    sticky 顶栏要落在 body 这一层，页面内 header 往下让出 Tab 的高度。 */
-body.pc-console{--pc-tabs-h:77px}
+body.pc-console{--pc-tabs-h:77px;height:auto!important;min-height:100%}
 body.pc-console>.pc-console{position:sticky;top:0;z-index:40}
 body.pc-console>div.min-h-screen>header{top:var(--pc-tabs-h)!important}
+/* PC 控制台加载态：整屏遮罩，盖住脚本挂载前的空窗和首屏切换 */
+.pc-loading{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(90% 55% at 50% -5%,#16283f 0%,var(--night) 58%);color:var(--muted);font-size:14px;letter-spacing:.08em}
+.pc-loading strong{font-family:"LXGW WenKai",serif;font-size:20px;font-weight:700;color:var(--gold-heading);letter-spacing:.14em}
+.pc-loader{width:34px;height:34px;border-radius:50%;border:2px solid rgba(231,196,134,.2);border-top-color:var(--gold);animation:pc-spin .9s linear infinite;margin-bottom:4px}
+@keyframes pc-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pc-loader{animation:none}}
 .pc-tabs button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font:inherit}
 .pc-tabs button[aria-selected="true"]{background:linear-gradient(135deg,#f1dbaf,#e7c486);color:#18130a;border-color:transparent;font-weight:600}
 body .pc-console nav.h5-star-nav[aria-label="H5 底部导航"]{display:none!important}

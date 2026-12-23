@@ -119,6 +119,7 @@ body > div.min-h-screen > header {
   font-size: 15px;
   cursor: pointer;
   text-align: left;
+  text-decoration: none;
 }
 .h5-settings-row:active { background: rgba(212, 175, 106, 0.14); }
 .h5-settings-body p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.85; color: #d9d4c6; }

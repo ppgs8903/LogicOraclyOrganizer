@@ -392,6 +392,7 @@ input[type="checkbox"], #sec-intake input[type="checkbox"], [role="dialog"] inpu
   flex: none;
   width: 18px;
   height: 18px;
+  min-height: 0 !important;
   margin: 0;
   border: 1px solid #64717b;
   border-radius: 4px;
