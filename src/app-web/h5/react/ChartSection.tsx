@@ -10,7 +10,7 @@
  *
  * markup 来源：参考稿 index.html 的 <section id="sec-chart"> 原样转换，不要手改。
  */
-import { cycles, favored, natal, subject } from '@/h5/chart'
+import { cycles, energy, favored, natal, subject } from '@/h5/chart'
 import {
   currentCycle,
   favoredLine,
@@ -26,7 +26,11 @@ import {
   zhiClass,
 } from '@/h5/facts'
 
+const hiddenChips = (text: string) =>
+  [...text.matchAll(/([甲乙丙丁戊己庚辛壬癸][木火土金水])（([^）]+)）/g)].map(match => ({ stem: match[1], god: match[2] }))
+
 export function ChartSection() {
+  const topEnergy = [...energy].sort((a, b) => b.value - a.value)[0] ?? energy[0]
   return (
     <section id="sec-chart" hidden className="view-panel flex flex-col gap-gutter-sm">
             <div className="flex items-end justify-between gap-gutter-sm chart-head">
@@ -36,7 +40,7 @@ export function ChartSection() {
               </div>
               <div className="chart-stats" aria-label="命盘摘要">
                 <div className="chart-stat"><span>日主</span><strong>{subject.dayMaster}</strong></div>
-                <div className="chart-stat"><span>喜用</span><strong>{favored.yong} · {favored.joy}</strong></div>
+                <div className="chart-stat"><span>五行最旺</span><strong>{topEnergy.name} {topEnergy.value}%</strong></div>
                 <div className="chart-stat"><span>起运</span><strong>{qiyunText()}</strong></div>
               </div>
             </div>
@@ -47,7 +51,7 @@ export function ChartSection() {
                 <span className="chart-side-label">命盘摘要</span>
                 <div className="chart-side-row"><span>四柱</span><b>{pillarLine()}</b></div>
                 <div className="chart-side-row"><span>喜用</span><b>{favoredLine()}</b></div>
-                <div className="chart-side-row"><span>起运</span><b>{qiyunText()}</b></div>
+                <div className="chart-side-row"><span>当前大运</span><b>{currentCycle().gz} · {currentCycle().ganGod}</b></div>
               </div>
               <button
                 type="button"
@@ -66,22 +70,53 @@ export function ChartSection() {
                 <span className="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">点选四柱 · 聚焦地支</span>
               </div>
 
-              <div className="grid grid-cols-4 gap-gutter-xs" role="tablist" aria-label="四柱选择">
+              <div className="grid grid-cols-4 gap-gutter-xs pillar-grid" role="tablist" aria-label="四柱选择">
                 {/* 四柱由 chart.ts 的容器渲染：真实排盘结果，不再写死 */}
                 {natal.map((pillar) => {
                   const key = pillarKey(pillar.name)
                   const isDay = key === 'day'
+                  const chips = hiddenChips(pillar.hiddenText ?? pillar.hidden)
                   return (
                     <button key={key} type="button" role="tab" aria-selected={isDay} data-pillar={key} className={`pillar-btn rounded-sm ${isDay ? 'bg-dark-surface-container border border-dark-primary' : 'bg-dark-surface-container-low border border-dark-outline-variant'} p-gutter-xs flex flex-col items-center gap-gutter-xs text-center transition-colors duration-state-change`}>
-                      <span className={`font-label text-label-sm ${isDay ? 'text-dark-primary' : 'text-dark-on-surface-variant'}`} data-design-text-token="label-sm">{pillar.name}</span>
-                      <span className={`font-label text-label-sm ${isDay ? 'px-gutter-xs rounded-sm bg-dark-primary/15 text-dark-primary' : 'text-dark-on-surface-variant'}`} data-design-text-token="label-sm">{pillar.god}</span>
-                      <span className={`font-headline text-headline-md ${ganClass(pillar.gan ?? pillar.gz[0])}`} data-design-text-token="headline-md">{pillar.gan ?? pillar.gz[0]}</span>
-                      <span className={`font-headline text-headline-md ${zhiClass(pillar.zhi ?? pillar.gz[1])}`} data-design-text-token="headline-md">{pillar.zhi ?? pillar.gz[1]}</span>
-                      <span className="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">{pillar.nayin}</span>
-                      <span className="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">{pillar.dishi ?? ''}</span>
+                      <span className="pillar-top">
+                        <span className={`font-label text-label-sm ${isDay ? 'text-dark-primary' : 'text-dark-on-surface-variant'}`} data-design-text-token="label-sm">{pillar.name}</span>
+                        <span className={`font-label text-label-sm ${isDay ? 'px-gutter-xs rounded-sm bg-dark-primary/15 text-dark-primary' : 'text-dark-on-surface-variant'}`} data-design-text-token="label-sm">{pillar.god}</span>
+                      </span>
+                      <span className="pillar-chars">
+                        <span className={`font-headline text-headline-md ${ganClass(pillar.gan ?? pillar.gz[0])}`} data-design-text-token="headline-md">{pillar.gan ?? pillar.gz[0]}</span>
+                        <span className={`font-headline text-headline-md ${zhiClass(pillar.zhi ?? pillar.gz[1])}`} data-design-text-token="headline-md">{pillar.zhi ?? pillar.gz[1]}</span>
+                      </span>
+                      {chips.length > 0 && (
+                        <span className="pillar-hidden">
+                          {chips.map(chip => <i key={chip.stem}>{chip.stem}<em>{chip.god}</em></i>)}
+                        </span>
+                      )}
+                      <span className="pillar-foot">{pillar.nayin}{pillar.dishi ? ` · ${pillar.dishi}` : ''}</span>
                     </button>
                   )
                 })}
+              </div>
+
+              {/* 五行占比速览（替代原来重复的三行速览卡） */}
+              <div id="natal-energy-mini" className="rounded-sm bg-dark-surface-container-low border border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+                <div className="flex items-center justify-between gap-gutter-xs">
+                  <span className="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">五行占比</span>
+                  <span className="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">用{favored.yong} · 喜{favored.joy}</span>
+                </div>
+                <div className="natal-energy-bars">
+                  {energy.map(item => (
+                    <div key={item.name} className="natal-energy-row">
+                      <span style={{ color: item.color }}>{item.name}</span>
+                      <span className="natal-energy-track"><i style={{ width: `${item.value}%`, background: item.color }} /></span>
+                      <b>{item.value}%</b>
+                    </div>
+                  ))}
+                </div>
+                <div className="natal-energy-tags">
+                  <span>日主 <b>{subject.dayMaster}</b></span>
+                  <span>用神 <b>{favored.yong}</b></span>
+                  <span>喜神 <b>{favored.joy}</b></span>
+                </div>
               </div>
 
               {/* Pillar Detail Panel */}
