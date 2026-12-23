@@ -71,7 +71,7 @@ function ConsolePage() {
             document.querySelector<HTMLButtonElement>(`[data-nav="${id}"]`)?.click();
           }}>{label}</button>
         ))}
-        <a href="/LogicOraclyOrganizer/" style={{ alignSelf: 'center', color: 'var(--muted)' }}>返回官网</a>
+        <a className="pc-tab-link" role="tab" aria-selected={false} href="/LogicOraclyOrganizer/">官网</a>
       </div>
       <Suspense fallback={<ConsoleLoading />}>
         <App />
